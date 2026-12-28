@@ -1,0 +1,1405 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* Story cinematics: lightweight CSS animation, phone-friendly */
+.story{position:fixed;inset:0;z-index:30;background:#080f16;color:#f6ecd9;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);font-family:Tahoma,Arial,sans-serif}
+.story.hidden{display:none!important}.story-top{height:48px;flex:0 0 48px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#08141beF;border-bottom:1px solid #b9894c66;font-size:13px}.story-top button{min-width:40px;padding:5px 10px;font-size:15px}
+.story-scene{position:relative;overflow:hidden;flex:1;min-height:0;background:linear-gradient(#192b3c 0%,#b47753 60%,#1b2827 100%);isolation:isolate}
+.story-sky{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 35%,#ffd18a88,transparent 34%),linear-gradient(180deg,#172b40 0%,#815b58 68%,#29342d 100%);animation:skyShift 18s ease-in-out infinite alternate}
+.story-moon{position:absolute;width:90px;height:90px;border-radius:50%;background:#ffe1a5;right:16%;top:15%;box-shadow:0 0 60px #ffc46b88;opacity:.8}
+.story-hills{position:absolute;inset:38% -10% 0;background:#34443c;clip-path:polygon(0 35%,15% 10%,30% 32%,48% 0,67% 30%,82% 8%,100% 33%,100% 100%,0 100%);opacity:.8}
+.story-village{position:absolute;bottom:13%;left:-5%;right:-5%;height:34%;background:repeating-linear-gradient(90deg,transparent 0 7%,#171e20 7% 13%,transparent 13% 18%);clip-path:polygon(0 40%,8% 40%,8% 15%,17% 15%,17% 42%,25% 42%,25% 0,37% 0,37% 42%,48% 42%,48% 22%,58% 22%,58% 42%,70% 42%,70% 5%,82% 5%,82% 42%,100% 42%,100% 100%,0 100%);opacity:.8}
+.story-weather{position:absolute;inset:-20%;background:repeating-linear-gradient(110deg,transparent 0 18px,#d8e8f022 19px 20px,transparent 21px 37px);opacity:0;animation:rain 1s linear infinite}
+.story-prop{position:absolute;bottom:14%;left:18%;width:120px;height:70px;border-bottom:5px solid #171c1b;opacity:.9}
+.story-figure{position:absolute;bottom:12%;width:48px;height:130px;z-index:2;animation:figureIdle 3s ease-in-out infinite;filter:drop-shadow(0 5px 8px #0008)}
+.story-figure:before{content:"";position:absolute;top:0;left:12px;width:25px;height:25px;border-radius:50%;background:#c69b78;box-shadow:inset -5px -2px #0003}
+.story-figure:after{content:"";position:absolute;top:25px;left:4px;width:42px;height:65px;border-radius:12px 12px 5px 5px;background:#344b50;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+.story-figure i:before,.story-figure i:after{content:"";position:absolute;top:83px;width:13px;height:48px;background:#20272a;border-radius:6px;transform-origin:top}
+.story-figure i:before{left:8px}.story-figure i:after{left:28px}
+.figure-adam{left:34%;transform:scale(.82);transform-origin:bottom}.figure-other{left:58%;transform:scale(1.05);display:none}.figure-other:after{background:#6a453b}
+.story-caption{position:absolute;z-index:5;bottom:0;left:0;right:0;padding:22px 20px 18px;background:linear-gradient(transparent,#071017 15%,#071017f5);min-height:34%;display:flex;flex-direction:column;justify-content:flex-end;text-align:right}
+.story-caption small{color:#ffc36e;letter-spacing:.5px;font-size:12px}.story-caption h2{font-size:clamp(23px,5vw,38px);margin:5px 0;color:#ffe1ad;text-shadow:0 3px 10px #000}.story-caption p{font-size:clamp(14px,2.5vw,18px);line-height:1.9;max-width:850px;color:#f3eee5}.story-dialogue{margin-top:8px;padding:9px 12px;border-right:3px solid #e8a84e;background:#fff1;border-radius:4px;line-height:1.7;font-size:14px;min-height:42px}
+.story-controls{height:64px;flex:0 0 64px;background:#08141b;display:flex;align-items:center;justify-content:space-between;padding:0 14px}.story-controls button{min-width:100px;padding:9px 14px;margin-inline-start:7px;font-size:14px}.story-controls button:disabled{opacity:.35}.story-scene.childhood .figure-adam{transform:scale(.62)}.story-scene.childhood .story-prop{width:76px;height:42px;left:17%;border:2px solid #b99a6d;background:linear-gradient(135deg,#a98555,#60452e);box-shadow:0 0 18px #0008}.story-scene.camp .story-prop{width:90px;height:50px;left:20%;border:2px solid #c2a274;background:linear-gradient(90deg,#9b7447 0 45%,#d1b37c 46% 54%,#80603d 55%)}.story-scene.training .story-prop{left:22%;width:48%;height:105px;border:0;border-bottom:5px solid #c4a46d;background:linear-gradient(90deg,transparent 0 8%,#d6bd8b 8% 9%,transparent 9% 91%,#d6bd8b 91% 92%,transparent 92%);animation:trainingSway 4s ease-in-out infinite}.story-scene.horses .story-prop{animation:horseTrot 2.4s ease-in-out infinite}.story-scene.rain .story-weather{opacity:.8}.story-scene.night .story-sky{background:linear-gradient(#071321,#273746 70%,#202c2a)}.story-scene.camp .story-sky{background:linear-gradient(#1d3141,#b77c50 80%)}.story-scene.training .story-sky{background:linear-gradient(#6792a0,#e5b77b 72%,#42513c)}.story-scene.horses .story-prop{width:190px;height:55px;border:0;background:radial-gradient(ellipse at 25% 50%,#251f1a 0 25%,transparent 26%),radial-gradient(ellipse at 75% 50%,#251f1a 0 25%,transparent 26%)}.story-scene.tactics .story-prop{width:220px;height:90px;left:25%;border:2px solid #d5c08c;background:repeating-linear-gradient(0deg,transparent 0 20px,#d5c08c66 21px 22px),repeating-linear-gradient(90deg,transparent 0 35px,#d5c08c66 36px 37px)}.story-scene.mission .story-sky{background:linear-gradient(#283744,#b27c5a 75%,#29332b)}.story-scene.giants .story-figure.figure-other{display:block;left:72%;width:110px;height:270px;transform:scale(1.7);transform-origin:bottom}.story-scene.giants .story-figure.figure-other:before{width:42px;height:42px;left:34px;background:#77766d}.story-scene.giants .story-figure.figure-other:after{width:105px;height:180px;left:3px;background:#66665d;clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}.story-scene.giants .story-figure.figure-other i{display:none}
+@keyframes trainingSway{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-1deg)}}@keyframes horseTrot{0%,100%{transform:translateX(0)}50%{transform:translateX(12px)}}@keyframes figureIdle{0%,100%{translate:0 0}50%{translate:0 -3px}}@keyframes skyShift{from{filter:brightness(.85)}to{filter:brightness(1.12)}}@keyframes rain{from{transform:translateY(-30px)}to{transform:translateY(30px)}}
+@media(max-width:650px){.story-caption{min-height:43%;padding:15px 14px 12px}.story-figure{bottom:20%;}.story-figure.figure-other{left:65%}.story-moon{width:60px;height:60px}.story-controls{height:58px;flex-basis:58px}.story-controls button{min-width:82px;padding:8px 9px;font-size:12px}.story-top{height:42px;flex-basis:42px}}
+
+</style></head><body>
+<title>حُرّاس الرياح</title>
+<meta name="claude:search" content="لعبة أكشن ثلاثية الأبعاد أصلية بالعربية. تتأرجح بين المباني بخطافين وتقاتل عمالقة حجريين. تعمل باللمس أو بلوحة المفاتيح.">
+<style>
+:root{color-scheme:dark}
+:root{--bg:#10232a;--ink:#f4ead5;--amber:#ffb23e;--teal:#2fa7a0;--line:rgba(255,178,62,.45)}
+*{box-sizing:border-box;margin:0;padding:0;user-select:none}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,sans-serif}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hidden{display:none!important}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(circle,rgba(16,35,42,.72),rgba(8,18,24,.94));z-index:10;overflow:auto;padding:20px;text-align:center}
+.emblem{font-size:64px;color:var(--amber);text-shadow:0 0 30px var(--amber)}
+h1{font-size:clamp(40px,8vw,84px);text-shadow:0 5px 0 #7a3e0c,0 0 40px rgba(255,178,62,.35)}
+h2{font-size:36px;color:var(--amber)}
+.sub{opacity:.85;font-size:18px}
+button{font:bold 18px inherit;font-family:inherit;color:var(--ink);background:linear-gradient(#245c66,#173b45);border:2px solid var(--amber);border-radius:4px;padding:11px 24px;min-width:230px;cursor:pointer;transition:transform .12s,background .12s}
+button:hover{transform:scale(1.05);background:linear-gradient(#c9731c,#8a4a10)}
+table{border-collapse:collapse}td{padding:5px 14px;border-bottom:1px solid var(--line)}td:first-child{color:var(--amber);font-weight:bold}
+.tip{max-width:520px;line-height:1.8;opacity:.9}
+label input,label select{margin-inline-start:12px;vertical-align:middle}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:5}
+.panel{position:absolute;background:rgba(13,31,38,.72);border:1px solid var(--line);border-radius:6px;padding:10px 14px}
+#vitals{left:16px;bottom:16px;width:270px}
+#vitals label{display:flex;justify-content:space-between;font-size:13px;margin-top:4px}
+.bar{height:10px;background:#0007;border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%}
+.hp i{background:#e2574c}.gas i{background:#6fd8ff}.blade i{background:var(--amber)}
+#mission{right:16px;top:16px;max-width:290px}#mission h3{color:var(--amber);font-size:17px}
+#stats{left:16px;top:16px;min-width:180px;line-height:1.7}#stats b{color:var(--amber)}
+#minimap{position:absolute;right:16px;bottom:16px;border-radius:50%;background:rgba(13,31,38,.75);border:2px solid var(--amber)}
+#pauseBtn{position:absolute;top:14px;left:50%;transform:translateX(-50%);min-width:0;padding:6px 14px;pointer-events:auto}
+#pauseBtn:hover{transform:translateX(-50%) scale(1.08)}
+#crosshair{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:14px}
+#crosshair b{width:10px;height:10px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 4px #000}
+#crosshair.can b{border-color:var(--amber);background:var(--amber)}
+#crosshair i{font:bold 11px monospace;opacity:.45;text-shadow:0 0 3px #000}
+#crosshair i.on{opacity:1;color:var(--amber)}
+#marker{position:absolute;color:var(--amber);font-size:20px;transform:translate(-50%,-50%);text-shadow:0 0 8px #000}
+#msg{position:absolute;left:50%;top:22%;transform:translateX(-50%);font-size:26px;font-weight:bold;text-shadow:0 2px 6px #000;white-space:nowrap;opacity:0;transition:opacity .3s}
+#msg.show{opacity:1}
+#damage{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 160px 60px rgba(200,30,20,.8);opacity:0;z-index:4}
+#speedlines{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:3;background:repeating-conic-gradient(from 0deg,transparent 0 4deg,rgba(255,255,255,.28) 4.3deg,transparent 4.7deg 9deg);-webkit-mask-image:radial-gradient(circle,transparent 42%,#000 85%);mask-image:radial-gradient(circle,transparent 42%,#000 85%)}
+@media(max-width:800px){#minimap{width:110px;height:110px}#vitals{width:200px}#mission{max-width:180px;font-size:12px}}
+.screen{justify-content:safe center}
+#game,#look,#stick,.tbtn{touch-action:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#look{position:absolute;inset:0;pointer-events:auto}
+#pauseBtn{z-index:3}
+#stick{position:absolute;left:calc(18px + env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:128px;height:128px;border-radius:50%;background:rgba(13,31,38,.45);border:2px solid var(--line);pointer-events:auto}
+#stick i{position:absolute;left:38px;top:38px;width:48px;height:48px;border-radius:50%;background:rgba(255,178,62,.75)}
+.tbtn{position:absolute;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:bold;background:rgba(23,59,69,.72);border:2px solid var(--amber);pointer-events:auto;direction:rtl;margin-right:env(safe-area-inset-right,0px);margin-bottom:env(safe-area-inset-bottom,0px)}
+.tbtn.down{background:rgba(201,115,28,.9)}
+#tAttack{right:14px;bottom:16px;width:84px;height:84px;font-size:15px}
+#tJump{right:108px;bottom:14px}#tGas{right:104px;bottom:86px}#tRel{right:20px;bottom:110px}
+#tHookR{right:20px;bottom:184px}#tHookL{right:94px;bottom:164px}
+.touch #vitals{left:50%;transform:translateX(-50%);bottom:8px;width:190px;padding:5px 10px}
+.touch #vitals label{margin-top:2px;font-size:11px}.touch .bar{height:6px}
+.touch #stats{left:8px;top:8px;min-width:0;font-size:12px;line-height:1.4;padding:5px 9px}
+.touch #mission{right:8px;top:8px;font-size:11px;max-width:200px;padding:5px 9px}.touch #mission h3{font-size:13px}
+.touch #minimap{width:84px;height:84px;top:82px;right:auto;left:8px;bottom:auto}
+.touch #msg{font-size:18px}.touch #crosshair i{display:none}
+@media(max-height:480px){
+  .screen{gap:7px;padding:10px}.emblem{display:none}h1{font-size:38px}h2{font-size:24px}
+  button{padding:6px 18px;font-size:15px}.tip{font-size:12px;line-height:1.5}td{padding:1px 10px;font-size:12px}
+}
+body.rot{position:fixed;top:0;left:0;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}
+.rot .screen{gap:7px;padding:10px}.rot .emblem{display:none}.rot h1{font-size:38px}.rot h2{font-size:24px}
+.rot button:not(#pauseBtn){padding:6px 18px;font-size:15px}.rot .tip{font-size:12px;line-height:1.5}.rot td{padding:1px 10px;font-size:12px}
+
+#hud,.screen,#error{direction:rtl}#hud{direction:ltr}
+</style>
+
+<canvas id="game"></canvas>
+<div id="speedlines"></div><div id="damage"></div>
+
+<div id="hud" class="hidden" dir="ltr">
+  <div id="crosshair"><i id="hookL">Q</i><b></b><i id="hookR">E</i></div>
+  <div id="marker" class="hidden">◆</div>
+  <div class="panel" id="vitals" dir="rtl">
+    <label>الصحة <span id="hpNum"></span></label><div class="bar hp"><i id="hpBar"></i></div>
+    <label>الغاز <span id="gasNum"></span></label><div class="bar gas"><i id="gasBar"></i></div>
+    <label>متانة السيفين <span id="bladeNum"></span></label><div class="bar blade"><i id="bladeBar"></i></div>
+  </div>
+  <div class="panel" id="mission" dir="rtl"><h3 id="mTitle"></h3><p id="mGoal"></p><p id="mTime"></p></div>
+  <div class="panel" id="stats" dir="rtl">
+    <div>النقاط <b id="score">0</b></div><div>عمالقة أُسقطوا <b id="kills">0</b></div>
+    <div id="combo"></div><div>السرعة <b id="speed">0</b></div>
+  </div>
+  <canvas id="minimap" width="170" height="170"></canvas>
+  <button id="pauseBtn" title="P أو ESC">❚❚</button>
+  <div id="msg" dir="rtl"></div>
+</div>
+
+<div id="menu" class="screen">
+  <div class="emblem">❖</div>
+  <h1>حُرّاس الرياح</h1>
+  <p class="sub">دافع عن مدينة الكهرمان من العمالقة الحجريين</p>
+  <button data-act="story">القصة — الفصلان الأول والثاني</button>
+  <button data-act="start">ساحة القتال (النمط الأصلي)</button>
+  <button data-act="help">طريقة اللعب</button>
+  <button data-act="settings">الإعدادات</button>
+  <p id="best"></p>
+</div>
+
+<div id="help" class="screen hidden">
+  <h2>طريقة اللعب</h2>
+  <table>
+    <tr><td>W A S D</td><td>الحركة وتوجيه الطيران</td></tr>
+    <tr><td>SPACE</td><td>القفز · أثناء التعلّق: سحب سريع</td></tr>
+    <tr><td>SHIFT</td><td>اندفاع بالغاز نحو اتجاه النظر</td></tr>
+    <tr><td>Q / E</td><td>الخطاف الأيسر / الأيمن</td></tr>
+    <tr><td>R</td><td>تحرير الخطافين والانطلاق</td></tr>
+    <tr><td>الماوس</td><td>الكاميرا</td></tr>
+    <tr><td>الزر الأيسر</td><td>ضربة السيف</td></tr>
+    <tr><td>ESC / P</td><td>إيقاف مؤقت</td></tr>
+  </table>
+  <p class="tip">على الهاتف: العصا للحركة، اسحب الشاشة لتدوير الكاميرا، والأزرار للخطافين والغاز والقفز والضربة.</p>
+  <p class="tip">نقطة الضعف هي البلورة الكهرمانية خلف رقبة العملاق. اقترب من ظهره بسرعة واضغط الزر الأيسر.<br>ضرب الساقين يُركعه. قف عند أعمدة الضوء الخضراء لتعبئة الغاز والسيوف والصحة.</p>
+  <button data-act="back">رجوع</button>
+</div>
+
+<div id="settings" class="screen hidden">
+  <h2>الإعدادات</h2>
+  <label>الموسيقى <input type="range" id="sMusic" min="0" max="1" step="0.05" value="0"></label>
+  <label>المؤثرات <input type="range" id="sSfx" min="0" max="1" step="0.05" value="0.45"></label>
+  <label>حساسية الماوس <input type="range" id="sSens" min="0.3" max="2.5" step="0.1" value="1"></label>
+  <label>الجودة <select id="sQual"><option value="high">عالية</option><option value="low">منخفضة (أسرع)</option></select></label>
+  <button data-act="back">رجوع</button>
+</div>
+
+<div id="pause" class="screen hidden">
+  <h2>متوقفة مؤقتاً</h2>
+  <button data-act="resume">متابعة</button>
+  <button data-act="settings">الإعدادات</button>
+  <button data-act="help">طريقة اللعب</button>
+  <button data-act="start">إعادة من البداية</button>
+  <button data-act="menu">القائمة الرئيسية</button>
+</div>
+
+<div id="end" class="screen hidden">
+  <h2 id="endTitle"></h2><p id="endText"></p>
+  <button data-act="start">العب مجدداً</button>
+  <button data-act="menu">القائمة الرئيسية</button>
+</div>
+
+
+<div id="storySelect" class="screen hidden story-select">
+  <div class="emblem">❖</div><h2>سجلّ حُرّاس الرياح</h2>
+  <p class="sub">اختر فصلاً للمتابعة</p>
+  <button data-story="0">الفصل الأول: سقوط إيلدورا</button>
+  <button data-story="1">الفصل الثاني: أبناء القرية الجديدة</button>
+  <button data-act="storyBack">العودة للقائمة</button>
+  <p class="tip">القصة تُعرض بمشاهد سينمائية متحركة وحوارات مكتوبة. الصوت الكلامي غير مفعل حتى لا نفرض أصواتاً آلية رديئة.</p>
+</div>
+<div id="story" class="story hidden" dir="rtl">
+  <div class="story-top"><span id="storyChapter">الفصل الثاني</span><span id="storyAge">آدم — 10 سنوات</span><button id="storyExit">✕</button></div>
+  <div id="storyScene" class="story-scene village">
+    <div class="story-sky"></div><div class="story-moon"></div><div class="story-hills"></div><div class="story-village"></div>
+    <div class="story-weather"></div><div class="story-prop" id="storyProp"></div>
+    <div class="story-figure figure-adam" id="figureA"><i></i></div>
+    <div class="story-figure figure-other" id="figureB"><i></i></div>
+    <div class="story-caption"><small id="storyKicker"></small><h2 id="storyTitle"></h2><p id="storyText"></p><div class="story-dialogue" id="storyDialogue"></div></div>
+  </div>
+  <div class="story-controls"><span id="storyCount"></span><div><button id="storyPrev">السابق</button><button id="storyNext">التالي ←</button></div></div>
+</div>
+<div id="error" class="screen hidden"><h2>حدث خطأ</h2><p id="errText" dir="auto"></p></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+'use strict';
+// كل أرقام التوازن في مكان واحد لسهولة التعديل
+const WW = {};
+WW.CFG = {
+  cityRadius: 230, wallHeight: 42,
+  gravity: 24, runSpeed: 13, jumpSpeed: 12, airAccel: 20, maxSpeed: 68,
+  hookRange: 120, hookSpeed: 260, reelSpeed: 11, reelFast: 28, hookPull: 36,
+  gasThrust: 38, gasDrain: 7, maxGas: 100, maxHp: 100,
+  killSpeed: 14   // السرعة اللازمة لضربة قاضية
+};
+WW.GIANTS = {
+  walker: { name:'جوّال',  h:12, speed:4.2, hp:1, dmg:20, score:100, rock:0x8d877b, moss:0x5f7f3f },
+  runner: { name:'عدّاء',  h:9,  speed:8.5, hp:1, dmg:15, score:150, rock:0xa9745a, moss:0x8a8a33 },
+  brute:  { name:'ضخم',    h:18, speed:3.2, hp:2, dmg:32, score:250, rock:0x6d7480, moss:0x3f6b55 },
+  mountain: { name:'الجبل', h:27, speed:3.6, hp:4, dmg:40, score:1000, rock:0x4b4550, moss:0x7a2f3a }
+};
+WW.MISSIONS = [
+  { title:'المهمة ١: أول دورية', time:300, spawn:['walker','walker','walker'] },
+  { title:'المهمة ٢: الدفاع عن الساحة', time:420, spawn:['walker','walker','runner','runner','brute'] },
+  { title:'المهمة ٣: سيد الصخور', time:480, spawn:['mountain','runner','runner','brute'] }
+];
+WW.clamp = (v,a,b)=>v<a?a:v>b?b:v;
+WW.rand = (a,b)=>a+Math.random()*(b-a);
+</script>
+<script>
+'use strict';
+// كل الأصوات والموسيقى تُولَّد برمجياً (أصلية، بلا ملفات خارجية)
+WW.Audio = {
+  ctx:null, musicVol:0, sfxVol:0.45, step:0, next:0, playing:false,
+  init(){
+    if (this.ctx){ this.ctx.resume(); return; }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const c = this.ctx = new AC();
+    this.sfx = c.createGain(); this.sfx.gain.value = this.sfxVol; this.sfx.connect(c.destination);
+    this.music = c.createGain(); this.music.gain.value = this.musicVol*0.5; this.music.connect(c.destination);
+    const len = c.sampleRate*2, buf = c.createBuffer(1,len,c.sampleRate), d = buf.getChannelData(0);
+    for (let i=0;i<len;i++) d[i] = Math.random()*2-1;
+    this.noiseBuf = buf;
+    // صوت الغاز المستمر
+    const src = c.createBufferSource(); src.buffer = buf; src.loop = true;
+    const f = c.createBiquadFilter(); f.type='bandpass'; f.frequency.value=2600; f.Q.value=0.6;
+    this.gasGain = c.createGain(); this.gasGain.gain.value = 0;
+    src.connect(f); f.connect(this.gasGain); this.gasGain.connect(this.sfx); src.start();
+  },
+  setVolumes(m,s){
+    this.musicVol=m; this.sfxVol=s;
+    if (this.ctx){ this.music.gain.value=m*0.5; this.sfx.gain.value=s; }
+  },
+  tone(type,f0,f1,dur,vol,out,when){
+    if (!this.ctx) return;
+    const c=this.ctx, t=when||c.currentTime, o=c.createOscillator(), g=c.createGain();
+    o.type=type; o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);
+    g.gain.setValueAtTime(Math.max(0.0001,vol),t); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g); g.connect(out||this.sfx); o.start(t); o.stop(t+dur+0.05);
+  },
+  noise(ftype,f0,f1,dur,vol,out,when){
+    if (!this.ctx) return;
+    const c=this.ctx, t=when||c.currentTime, s=c.createBufferSource(), f=c.createBiquadFilter(), g=c.createGain();
+    s.buffer=this.noiseBuf; f.type=ftype;
+    f.frequency.setValueAtTime(f0,t); f.frequency.exponentialRampToValueAtTime(f1,t+dur);
+    g.gain.setValueAtTime(Math.max(0.0001,vol),t); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    s.connect(f); f.connect(g); g.connect(out||this.sfx); s.start(t,Math.random()); s.stop(t+dur+0.05);
+  },
+  slash(){ this.noise('bandpass',900,6000,0.22,0.9); },
+  clang(){ this.tone('square',1500,900,0.18,0.18); this.tone('triangle',2300,2100,0.35,0.2); },
+  hook(){ this.noise('highpass',1000,4000,0.15,0.5); this.tone('square',700,180,0.12,0.15); },
+  clank(){ this.tone('triangle',1200,500,0.1,0.35); this.noise('lowpass',3000,400,0.1,0.4); },
+  gas(on){ if (this.ctx) this.gasGain.gain.setTargetAtTime(on?0.22:0, this.ctx.currentTime, 0.05); },
+  footstep(v){ if(v>0.02){ this.tone('sine',75,30,0.4,v); this.noise('lowpass',300,60,0.3,v*0.7); } },
+  roar(v){ if(v>0.02){ this.tone('sawtooth',130,45,1.3,v*0.45); this.tone('sawtooth',97,38,1.5,v*0.4); this.noise('lowpass',700,120,1.2,v*0.5); } },
+  hurt(){ this.tone('square',220,60,0.3,0.35); },
+  chime(){ [523,659,784,1047].forEach((f,i)=>this.ctx&&this.tone('triangle',f,f,0.35,0.25,null,this.ctx.currentTime+i*0.09)); },
+  // لحن حماسي أصلي: طبول وباس ونفخيات
+  update(){
+    if (!this.ctx || !this.playing) return;
+    const c=this.ctx, dt=60/132/2;
+    if (this.next < c.currentTime) this.next = c.currentTime+0.05;
+    const bass=[73.4,73.4,58.3,65.4], lead=[294,0,349,330,0,294,440,0, 392,0,349,0,330,349,294,0,
+                                          233,0,294,349,0,392,349,0, 330,0,392,0,440,523,494,440];
+    while (this.next < c.currentTime+0.25){
+      const s=this.step%32, t=this.next, root=bass[(s/8)|0];
+      this.tone('sawtooth',root,root,dt*0.8,0.13,this.music,t);
+      if (s%4===0) this.tone('sine',140,40,0.18,0.55,this.music,t);
+      if (s%4===2) this.noise('highpass',1800,3000,0.12,0.2,this.music,t);
+      if (lead[s]){ this.tone('square',lead[s],lead[s],dt*1.4,0.07,this.music,t); this.tone('sawtooth',lead[s]/2,lead[s]/2,dt*1.6,0.07,this.music,t); }
+      this.next+=dt; this.step++;
+    }
+  }
+};
+</script>
+<script>
+'use strict';
+// نظام جسيمات واحد للغاز والشرارات والغبار والبلورات
+WW.FX = class {
+  constructor(scene){
+    this.N=1400; this.i=0;
+    this.pos=new Float32Array(this.N*3); this.col=new Float32Array(this.N*3);
+    this.size=new Float32Array(this.N); this.alpha=new Float32Array(this.N);
+    this.p=Array.from({length:this.N},()=>({life:0,max:1,vx:0,vy:0,vz:0,g:0,s:1,grow:0}));
+    const geo=this.geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.BufferAttribute(this.pos,3));
+    geo.setAttribute('color',new THREE.BufferAttribute(this.col,3));
+    geo.setAttribute('size',new THREE.BufferAttribute(this.size,1));
+    geo.setAttribute('alpha',new THREE.BufferAttribute(this.alpha,1));
+    const mat=new THREE.ShaderMaterial({
+      transparent:true, depthWrite:false, vertexColors:true,
+      vertexShader:`attribute float size; attribute float alpha; varying vec3 vC; varying float vA;
+        void main(){ vC=color; vA=alpha; vec4 mv=modelViewMatrix*vec4(position,1.0);
+        gl_PointSize=min(size*500.0/-mv.z,180.0); gl_Position=projectionMatrix*mv; }`,
+      fragmentShader:`varying vec3 vC; varying float vA;
+        void main(){ float d=length(gl_PointCoord-0.5); if(d>0.5) discard;
+        gl_FragColor=vec4(vC, vA*smoothstep(0.5,0.2,d)); }`
+    });
+    const pts=new THREE.Points(geo,mat); pts.frustumCulled=false; scene.add(pts);
+    this.c=new THREE.Color();
+  }
+  emit(x,y,z,n,o){
+    this.c.set(o.color);
+    for(let k=0;k<n;k++){
+      const i=this.i=(this.i+1)%this.N, p=this.p[i], sp=o.spread||2;
+      this.pos[i*3]=x+WW.rand(-.3,.3); this.pos[i*3+1]=y+WW.rand(-.3,.3); this.pos[i*3+2]=z+WW.rand(-.3,.3);
+      this.col[i*3]=this.c.r; this.col[i*3+1]=this.c.g; this.col[i*3+2]=this.c.b;
+      p.vx=(o.vx||0)+WW.rand(-sp,sp); p.vy=(o.vy||0)+WW.rand(-sp,sp); p.vz=(o.vz||0)+WW.rand(-sp,sp);
+      p.life=p.max=(o.life||0.6)*WW.rand(.7,1.3); p.g=o.gravity||0; p.s=o.size||0.6; p.grow=o.grow||0;
+    }
+  }
+  update(dt){
+    for(let i=0;i<this.N;i++){
+      const p=this.p[i];
+      if(p.life<=0){ this.alpha[i]=0; this.size[i]=0; continue; }
+      p.life-=dt; p.vy-=p.g*dt;
+      this.pos[i*3]+=p.vx*dt; this.pos[i*3+1]+=p.vy*dt; this.pos[i*3+2]+=p.vz*dt;
+      const t=Math.max(0,p.life/p.max);
+      this.alpha[i]=t*0.85; this.size[i]=p.s+p.grow*(1-t);
+    }
+    for(const k of ['position','color','size','alpha']) this.geo.attributes[k].needsUpdate=true;
+  }
+};
+</script>
+<script>
+'use strict';
+// المدينة: منازل بأسقف مائلة، أبراج، سور دائري، أشجار، سماء وغيوم
+WW.World = class {
+  constructor(scene){
+    this.scene=scene; this.solids=[]; this.grid=new Map(); this.collapsing=[]; this.supplies=[]; this.trees=[];
+    let seed=7; this.rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+    this.batches={wall:this.newBatch(), roof:this.newBatch(), plain:this.newBatch(), leaf:this.newBatch()};
+    this.buildGround(); this.buildCity(); this.buildWall(); this.finishBatches(); this.buildSky(); this.buildSupplies();
+  }
+  static toon(o){
+    if(!WW.gradient){
+      const c=document.createElement('canvas'); c.width=4; c.height=1; const g=c.getContext('2d');
+      ['#666','#999','#ddd','#fff'].forEach((col,i)=>{g.fillStyle=col; g.fillRect(i,0,1,1);});
+      WW.gradient=new THREE.CanvasTexture(c); WW.gradient.minFilter=WW.gradient.magFilter=THREE.NearestFilter;
+    }
+    return new THREE.MeshToonMaterial(Object.assign({gradientMap:WW.gradient},o));
+  }
+  newBatch(){ return {pos:[],nor:[],uv:[],col:[]}; }
+  // يضيف هندسة إلى دفعة مدمجة (أقل أوامر رسم = أداء أفضل) ويعيد مداها
+  add(name,geo,x,y,z,color,ry){
+    const b=this.batches[name], g=geo.index?geo.toNonIndexed():geo;
+    if(ry) g.rotateY(ry);
+    g.translate(x,y,z);
+    const p=g.attributes.position.array, n=g.attributes.normal.array, u=g.attributes.uv?g.attributes.uv.array:null;
+    const c=new THREE.Color(color), start=b.pos.length/3, count=p.length/3;
+    for(let i=0;i<count;i++){
+      b.pos.push(p[i*3],p[i*3+1],p[i*3+2]); b.nor.push(n[i*3],n[i*3+1],n[i*3+2]);
+      b.uv.push(u?u[i*2]:0, u?u[i*2+1]:0); b.col.push(c.r,c.g,c.b);
+    }
+    return {name,start,count};
+  }
+  box(name,w,h,d,x,y,z,color,tile){
+    const g=new THREE.BoxGeometry(w,h,d);
+    if(tile){
+      const uv=g.attributes.uv, faces=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]];
+      for(let f=0;f<6;f++) for(let v=0;v<4;v++){ const i=f*4+v; uv.setXY(i, uv.getX(i)*Math.round(faces[f][0]/4), uv.getY(i)*Math.round(faces[f][1]/4)); }
+    }
+    return this.add(name,g,x,y,z,color);
+  }
+  gable(w,d,h){ // سقف جملوني، حافته على محور z
+    const a=w/2, b=d/2, v=[
+      -a,0,b, a,0,b, 0,h,b,   a,0,-b, -a,0,-b, 0,h,-b,
+      -a,0,-b, -a,0,b, 0,h,b,  -a,0,-b, 0,h,b, 0,h,-b,
+       a,0,b, a,0,-b, 0,h,-b,   a,0,b, 0,h,-b, 0,h,b ];
+    const g=new THREE.BufferGeometry();
+    g.setAttribute('position',new THREE.Float32BufferAttribute(v,3)); g.computeVertexNormals(); return g;
+  }
+  addSolid(s){
+    this.solids.push(s);
+    const C=32;
+    for(let i=Math.floor((s.x-s.hw-2)/C);i<=Math.floor((s.x+s.hw+2)/C);i++)
+      for(let j=Math.floor((s.z-s.hd-2)/C);j<=Math.floor((s.z+s.hd+2)/C);j++){
+        const k=i+','+j; if(!this.grid.has(k)) this.grid.set(k,[]); this.grid.get(k).push(s);
+      }
+  }
+  near(x,z){ return this.grid.get(Math.floor(x/32)+','+Math.floor(z/32))||[]; }
+  roofY(s,x,z){
+    if(s.ridge==='z') return s.h+s.rh*Math.max(0,1-Math.abs(x-s.x)/s.hw);
+    if(s.ridge==='x') return s.h+s.rh*Math.max(0,1-Math.abs(z-s.z)/s.hd);
+    if(s.ridge==='p') return s.h+s.rh*Math.max(0,1-Math.max(Math.abs(x-s.x)/s.hw,Math.abs(z-s.z)/s.hd));
+    return s.h;
+  }
+  // ارتفاع أعلى سطح صلب عند نقطة (0 = الشارع)
+  heightAt(x,z){
+    const r=Math.hypot(x,z);
+    if(r>=WW.CFG.cityRadius) return WW.CFG.wallHeight;
+    let y=0;
+    for(const s of this.near(x,z))
+      if(!s.dead && Math.abs(x-s.x)<=s.hw && Math.abs(z-s.z)<=s.hd) y=Math.max(y,this.roofY(s,x,z));
+    return y;
+  }
+  canvasTex(w,h,draw){
+    const c=document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d'));
+    const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=4; return t;
+  }
+  buildGround(){
+    const tex=this.canvasTex(128,128,g=>{
+      g.fillStyle='#8f8676'; g.fillRect(0,0,128,128);
+      for(let y=0;y<8;y++) for(let x=0;x<8;x++){
+        const v=120+Math.floor(this.rnd()*40); g.fillStyle=`rgb(${v+10},${v},${v-14})`; g.fillRect(x*16+(y%2)*8+1,y*16+1,14,14);
+      }
+    });
+    tex.repeat.set(90,90);
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(900,900),WW.World.toon({map:tex}));
+    m.rotation.x=-Math.PI/2; m.receiveShadow=true; this.scene.add(m);
+  }
+  house(x,z,w,d,h){
+    const walls=[0xf0dfbb,0xe8c39a,0xd9d2c3,0xcfdcd2,0xf2e8d0], roofs=[0xb5523b,0x3f6f8f,0x8c4a5f,0x5d7a4a,0xc77b3a];
+    const wc=walls[(this.rnd()*5)|0], rc=roofs[(this.rnd()*5)|0], rh=3+this.rnd()*2.5, ridge=this.rnd()<.5?'x':'z';
+    const parts=[this.box('wall',w,h,d,x,h/2,z,wc,true)];
+    const g= ridge==='z'?this.gable(w+.8,d+.8,rh+.3):this.gable(d+.8,w+.8,rh+.3);
+    parts.push(this.add('roof',g,x,h,z,rc,ridge==='x'?Math.PI/2:0));
+    parts.push(this.box('plain',1,rh,1,x+w*.22,h+rh*.55,z+d*.22,0x7a5a4a));           // مدخنة
+    parts.push(this.box('plain',w+.3,.35,d+.3,x,h*.5,z,0x6b4a32));                     // عارضة خشبية
+    parts.push(this.box('plain',2,3,.3,x,1.5,z+d/2+.1,0x5a3a26));                      // باب
+    this.addSolid({x,z,hw:w/2,hd:d/2,h,rh,ridge,parts,house:true});
+  }
+  tower(x,z,w,h){
+    this.box('wall',w,h,w,x,h/2,z,0xd8c8a8,true);
+    this.box('plain',w+1.4,1,w+1.4,x,h-.5,z,0x80705c);
+    const rh=w*1.1, cone=new THREE.ConeGeometry(w*.75,rh,4); cone.rotateY(Math.PI/4);
+    this.add('roof',cone,x,h+rh/2,z,0x2f5d73);
+    this.add('plain',new THREE.CylinderGeometry(.12,.12,4,5),x,h+rh+1.5,z,0x333333);
+    this.box('plain',2.4,1.1,.1,x+1.2,h+rh+3,z,0xffb23e);                               // راية
+    this.addSolid({x,z,hw:w/2,hd:w/2,h,rh,ridge:'p'});
+  }
+  tree(x,z){
+    const s=.8+this.rnd()*.6;
+    this.add('plain',new THREE.CylinderGeometry(.35*s,.55*s,4*s,6),x,2*s,z,0x6b4630);
+    for(let i=0;i<3;i++) this.add('leaf',new THREE.IcosahedronGeometry((2.3-i*.4)*s,0),x+(this.rnd()-.5),(4.3+i*1.4)*s,z+(this.rnd()-.5),i%2?0x5c9a4c:0x3f7f45);
+  }
+  buildCity(){
+    const R=WW.CFG.cityRadius, step=36;
+    this.supplyPts=[[0,0],[108,108],[-108,108],[108,-108],[-108,-108]];
+    for(let gx=-6;gx<=6;gx++) for(let gz=-6;gz<=6;gz++){
+      const cx=gx*step, cz=gz*step, r=Math.hypot(cx,cz);
+      if(r>R-28 || r<20 || this.supplyPts.some(p=>p[0]===cx&&p[1]===cz)){
+        if(r>=20 && r<R-20) for(let k=0;k<3;k++) this.tree(cx+(this.rnd()-.5)*22,cz+12);
+        continue;
+      }
+      const roll=this.rnd();
+      if(roll<.11){ this.tower(cx,cz,9,30+this.rnd()*24); this.tree(cx-10,cz+9); this.tree(cx+10,cz-9); }
+      else if(roll<.18){ for(let k=0;k<9;k++) this.tree(cx+((k%3)-1)*8+this.rnd()*2, cz+(((k/3)|0)-1)*8); }
+      else for(const dx of [-6.6,6.6]) for(const dz of [-6.6,6.6]){
+        if(this.rnd()<.12) continue;
+        this.house(cx+dx,cz+dz,10+this.rnd()*2,10+this.rnd()*2,7+this.rnd()*(r<100?14:8));
+      }
+    }
+    this.tower(-18,-18,9,58); // برج الساعة
+    this.add('plain',new THREE.CylinderGeometry(3,3,.4,20),-18,45,-13.3,0xf7f0dc);
+    for(let i=0;i<70;i++){ // حزام أشجار قرب السور
+      const a=i/70*Math.PI*2; this.tree(Math.cos(a)*(R-8),Math.sin(a)*(R-8));
+    }
+  }
+  buildWall(){
+    const R=WW.CFG.cityRadius, H=WW.CFG.wallHeight, n=72, len=2*Math.PI*(R+6)/n+1;
+    for(let i=0;i<n;i++){
+      const a=i/n*Math.PI*2, ry=-a+Math.PI/2, x=Math.cos(a)*(R+6), z=Math.sin(a)*(R+6);
+      const g=new THREE.BoxGeometry(len,H,12); const uv=g.attributes.uv;
+      for(let v=0;v<uv.count;v++) uv.setXY(v,uv.getX(v)*3,uv.getY(v)*8);
+      this.add('wall',g,x,H/2,z,0xbdb4a2,ry);
+      this.add('plain',new THREE.BoxGeometry(len*.45,3,2),Math.cos(a)*(R+1),H+1.5,Math.sin(a)*(R+1),0x9a917f,ry);
+      if(i%9===0){
+        this.add('plain',new THREE.CylinderGeometry(9,10,H+14,10),x,(H+14)/2,z,0x8f8574);
+        this.add('roof',new THREE.ConeGeometry(12,14,10),x,H+21,z,0x2f5d73);
+      }
+    }
+  }
+  finishBatches(){
+    const winTex=this.canvasTex(64,64,g=>{
+      g.fillStyle='#fff'; g.fillRect(0,0,64,64);
+      g.fillStyle='#5a3a28'; g.fillRect(18,14,28,36); g.fillStyle='#7fb7d0'; g.fillRect(21,17,22,30);
+      g.fillStyle='#e9f6fb'; g.fillRect(23,19,7,11); g.fillStyle='#5a3a28'; g.fillRect(31,17,2,30); g.fillRect(21,31,22,2);
+      g.fillStyle='#d6cfc0'; g.fillRect(0,62,64,2);
+    });
+    this.meshes={};
+    for(const [name,b] of Object.entries(this.batches)){
+      const g=new THREE.BufferGeometry();
+      g.setAttribute('position',new THREE.Float32BufferAttribute(b.pos,3));
+      g.setAttribute('normal',new THREE.Float32BufferAttribute(b.nor,3));
+      g.setAttribute('uv',new THREE.Float32BufferAttribute(b.uv,2));
+      g.setAttribute('color',new THREE.Float32BufferAttribute(b.col,3));
+      const m=new THREE.Mesh(g,WW.World.toon({vertexColors:true, map:name==='wall'?winTex:null, side:name==='roof'?THREE.DoubleSide:THREE.FrontSide}));
+      m.castShadow=true; m.receiveShadow=true; this.scene.add(m); this.meshes[name]=m;
+    }
+    this.batches=null;
+  }
+  buildSky(){
+    const sky=new THREE.Mesh(new THREE.SphereGeometry(800,24,12),new THREE.ShaderMaterial({
+      side:THREE.BackSide, depthWrite:false, fog:false,
+      vertexShader:'varying vec3 p; void main(){p=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+      fragmentShader:`varying vec3 p; void main(){ float h=normalize(p).y;
+        vec3 c=mix(vec3(0.96,0.80,0.62),vec3(0.55,0.75,0.90),smoothstep(0.0,0.22,h));
+        c=mix(c,vec3(0.20,0.42,0.72),smoothstep(0.22,0.8,h));
+        float sun=max(dot(normalize(p),normalize(vec3(0.5,0.55,0.3))),0.0);
+        gl_FragColor=vec4(c+vec3(1.0,0.85,0.55)*(pow(sun,600.0)+pow(sun,12.0)*0.25),1.0); }`
+    }));
+    this.sky=sky; this.scene.add(sky);
+    const tex=this.canvasTex(256,128,g=>{
+      for(let i=0;i<26;i++){
+        const x=50+this.rnd()*156, y=55+this.rnd()*25, r=18+this.rnd()*26, gr=g.createRadialGradient(x,y,0,x,y,r);
+        gr.addColorStop(0,'rgba(255,255,255,.75)'); gr.addColorStop(1,'rgba(255,255,255,0)');
+        g.fillStyle=gr; g.beginPath(); g.arc(x,y,r,0,7); g.fill();
+      }
+    });
+    this.clouds=new THREE.Group();
+    for(let i=0;i<30;i++){
+      const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,fog:false,depthWrite:false,opacity:.85}));
+      const a=this.rnd()*7, d=150+this.rnd()*380; s.position.set(Math.cos(a)*d,130+this.rnd()*110,Math.sin(a)*d);
+      s.scale.set(120+this.rnd()*110,55+this.rnd()*30,1); this.clouds.add(s);
+    }
+    this.scene.add(this.clouds);
+  }
+  buildSupplies(){
+    for(const [x,z] of this.supplyPts){
+      const g=new THREE.Group(); g.position.set(x,0,z);
+      const crate=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.8,2,10),WW.World.toon({color:0x3b7d5a})); crate.position.y=1;
+      const beam=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.2,50,12,1,true),new THREE.MeshBasicMaterial({color:0x7dffb0,transparent:true,opacity:.22,depthWrite:false,side:THREE.DoubleSide}));
+      beam.position.y=26; g.add(crate,beam); this.scene.add(g); this.supplies.push({x,z});
+    }
+  }
+  destroy(s){
+    if(s.dead) return false;
+    s.dead=true; this.collapsing.push({s,t:0}); return true;
+  }
+  update(dt){
+    this.clouds.rotation.y+=dt*0.004;
+    for(let i=this.collapsing.length-1;i>=0;i--){
+      const c=this.collapsing[i]; c.t+=dt;
+      const k=Math.max(0.08,1-dt*5);
+      for(const part of c.s.parts){
+        const attr=this.meshes[part.name].geometry.attributes.position, a=attr.array;
+        for(let v=part.start;v<part.start+part.count;v++) a[v*3+1]*=k;
+        attr.needsUpdate=true;
+      }
+      if(c.t>0.7) this.collapsing.splice(i,1);
+    }
+  }
+};
+</script>
+<script>
+'use strict';
+// مجسمات أصلية مبنية من أشكال منحنية مع مفاصل للتحريك
+WW.Models = (()=>{
+  const mat=(c,o)=>WW.World.toon(Object.assign({color:c},o||{}));
+  function mesh(geo,m,parent,x,y,z){
+    const o=new THREE.Mesh(geo,m); o.position.set(x||0,y||0,z||0); o.castShadow=true; parent.add(o); return o;
+  }
+  const cyl=(a,b,h,s)=>new THREE.CylinderGeometry(a,b,h,s||10);
+  const ball=(r,w,h)=>new THREE.SphereGeometry(r,w||12,h||10);
+  const joint=(parent,x,y,z)=>{ const g=new THREE.Group(); g.position.set(x,y,z); parent.add(g); return g; };
+  // طرف من مفصلين
+  function limb(parent,x,y,l1,l2,r,m1,m2,end){
+    const up=joint(parent,x,y,0); mesh(cyl(r,r*.82,l1),m1,up,0,-l1/2); mesh(ball(r*1.05),m1,up);
+    const low=joint(up,0,-l1,0); mesh(cyl(r*.82,r*.65,l2),m2,low,0,-l2/2); mesh(ball(r*.85),m2,low);
+    const tip=joint(low,0,-l2,0); end(tip);
+    return {up,low,tip};
+  }
+  function soldier(){
+    const root=new THREE.Group(), body=joint(root,0,1.05,0);
+    const skin=mat(0xf2c7a0), coat=mat(0x1f6f73), shirt=mat(0xf1e7d0), pants=mat(0x3a3340), boot=mat(0x4a2b1c),
+          hair=mat(0x8c3b24), steel=mat(0xdbe6ee,{emissive:0x223344}), gold=mat(0xffb23e,{emissive:0x442200}), scarf=mat(0xe56a2c);
+    const torso=joint(body,0,0,0);
+    mesh(cyl(.34,.25,.72),coat,torso,0,.38).scale.z=.7;
+    mesh(cyl(.12,.1,.5),shirt,torso,0,.5,.18);
+    mesh(cyl(.27,.28,.12),boot,torso,0,.06).scale.z=.75;
+    mesh(cyl(.3,.45,.45,12),coat,torso,0,-.16,-.04).scale.z=.6;
+    mesh(new THREE.OctahedronGeometry(.11),gold,torso,0,.52,-.27);
+    const head=joint(torso,0,.95,0);
+    mesh(cyl(.09,.1,.15),skin,head,0,-.14);
+    mesh(ball(.27,18,14),skin,head,0,.08).scale.set(.92,1,.92);
+    mesh(new THREE.SphereGeometry(.3,18,12,0,Math.PI*2,0,Math.PI*.5),hair,head,0,.13,-.025).rotation.x=-.25;
+    for(let i=0;i<9;i++){
+      const a=-1.2+i*.3, s=mesh(new THREE.ConeGeometry(.08,.28,5),hair,head,Math.sin(a)*.2,.27,Math.cos(a)*.2);
+      s.rotation.set(Math.cos(a)*2.3,0,-Math.sin(a)*2.3);
+    }
+    for(const x of [-.09,.09]){
+      mesh(ball(.055),new THREE.MeshBasicMaterial({color:0xffffff}),head,x,.08,.225).scale.z=.4;
+      mesh(ball(.033),new THREE.MeshBasicMaterial({color:0x1d6b4f}),head,x,.075,.25).scale.z=.4;
+      mesh(cyl(.012,.012,.12,5),hair,head,x,.17,.24).rotation.z=Math.PI/2+(x>0?.15:-.15);
+    }
+    mesh(new THREE.TorusGeometry(.16,.075,8,16),scarf,torso,0,.78).rotation.x=Math.PI/2;
+    const tail=[]; let prev=joint(torso,0,.78,-.18);
+    for(let i=0;i<4;i++){
+      const j=i?joint(prev,0,0,-.24):prev;
+      mesh(new THREE.ConeGeometry(.13-i*.022,.3,6),scarf,j,0,0,-.12).rotation.x=-Math.PI/2; tail.push(j); prev=j;
+    }
+    const sword=tip=>{
+      mesh(ball(.09),skin,tip);
+      const s=joint(tip,0,0,0); s.rotation.x=Math.PI/2;
+      mesh(cyl(.035,.035,.24,8),boot,s);
+      mesh(new THREE.TorusGeometry(.09,.02,6,12),gold,s,0,-.14).rotation.x=Math.PI/2;
+      const blade=mesh(cyl(.008,.055,1.25,4),steel,s,0,-.78); blade.rotation.x=Math.PI; blade.scale.z=.25;
+    };
+    const armL=limb(torso,.4,.66,.38,.36,.1,coat,coat,sword), armR=limb(torso,-.4,.66,.38,.36,.1,coat,coat,sword);
+    const foot=tip=>mesh(ball(.12),boot,tip,0,0,.07).scale.set(1,.7,1.7);
+    const legL=limb(body,.16,0,.5,.48,.14,pants,boot,foot), legR=limb(body,-.16,0,.5,.48,.14,pants,boot,foot);
+    for(const x of [-.42,.42]){ // عبوات الغاز
+      const t=mesh(cyl(.11,.11,.62),steel,body,x,-.12,-.16); t.rotation.x=1.25;
+      mesh(ball(.11),gold,t,0,.31);
+    }
+    return {root,body,torso,head,armL,armR,legL,legR,tail};
+  }
+
+  function colossus(type){
+    const d=WW.GIANTS[type], u=d.h/10;   // النموذج الأساسي ارتفاعه 10
+    const root=new THREE.Group(), scaled=joint(root,0,0,0); scaled.scale.set(u,u,u);
+    const rock=mat(d.rock), dark=mat(new THREE.Color(d.rock).multiplyScalar(.62).getHex()), moss=mat(d.moss);
+    const glow=new THREE.MeshBasicMaterial({color:0xfff07a}), core=new THREE.MeshBasicMaterial({color:0xffa21f});
+    const stone=(r,parent,x,y,z,m)=>{ const o=mesh(new THREE.DodecahedronGeometry(r,0),m||rock,parent,x,y,z); o.rotation.set(Math.random()*3,Math.random()*3,0); return o; };
+    const hips=joint(scaled,0,4.3,0); stone(1.05,hips,0,0,0,dark);
+    const torso=joint(hips,0,.4,0);
+    mesh(cyl(1.75,.9,2.8,8),rock,torso,0,1.6).scale.z=.7;
+    stone(1.15,torso,-.75,2.4,.25); stone(1.15,torso,.75,2.4,.25); stone(.8,torso,0,1,.35,dark);
+    for(let i=0;i<9;i++) stone(.28+Math.random()*.3,torso,WW.rand(-1.5,1.5),WW.rand(2.6,3.2),WW.rand(-.7,.4),moss);
+    const head=joint(torso,0,3.55,.25);
+    stone(.82,head,0,.35,0);
+    mesh(new THREE.BoxGeometry(1.25,.22,.4),dark,head,0,.62,.55);
+    for(const x of [-.3,.3]) mesh(ball(.13,8,6),glow,head,x,.39,.72);
+    for(const x of [-.55,.55]) mesh(new THREE.ConeGeometry(.2,1,6),dark,head,x,1.05,-.05).rotation.z=-x;
+    const nape=joint(torso,0,3.35,-.72);
+    const crystal=mesh(new THREE.OctahedronGeometry(.48),core,nape); crystal.scale.set(1,1.35,.8);
+    const halo=mesh(new THREE.TorusGeometry(.7,.09,6,20),core,nape);
+    const fist=tip=>stone(.62,tip,0,-.2,0,dark);
+    const armL=limb(torso,2.05,2.8,2,2,.55,rock,rock,fist), armR=limb(torso,-2.05,2.8,2,2,.55,rock,rock,fist);
+    stone(.85,torso,2,2.95,0,moss); stone(.85,torso,-2,2.95,0,moss);
+    const foot=tip=>mesh(ball(.65,8,6),dark,tip,0,.05,.3).scale.set(1,.55,1.6);
+    const legL=limb(hips,.8,0,2,2,.62,rock,dark,foot), legR=limb(hips,-.8,0,2,2,.62,rock,dark,foot);
+    return {root,hips,torso,head,armL,armR,legL,legR,crystal,halo};
+  }
+  return {soldier,colossus};
+})();
+</script>
+<script>
+'use strict';
+// حركة اللاعب وفيزياء الخطافات والرسوم المتحركة
+WW.Player = class {
+  constructor(game){
+    this.game=game; this.model=WW.Models.soldier(); game.scene.add(this.model.root);
+    this.pos=new THREE.Vector3(); this.vel=new THREE.Vector3(); this.tmp=new THREE.Vector3();
+    this.up=new THREE.Vector3(0,1,0);
+    const ropeGeo=new THREE.CylinderGeometry(.045,.045,1,5), ropeMat=new THREE.MeshBasicMaterial({color:0x1d1d22});
+    this.hooks=[1,-1].map(side=>{
+      const rope=new THREE.Mesh(ropeGeo,ropeMat), tip=new THREE.Mesh(new THREE.ConeGeometry(.2,.55,6),new THREE.MeshBasicMaterial({color:0xcfd8e0}));
+      rope.visible=tip.visible=false; rope.frustumCulled=false; game.scene.add(rope,tip);
+      return {side,state:'off',rope,tip,point:new THREE.Vector3(),head:new THREE.Vector3(),len:0,giant:null,off:new THREE.Vector3()};
+    });
+    this.reset();
+  }
+  reset(){
+    this.pos.set(0,0,14); this.vel.set(0,0,0);
+    this.hp=WW.CFG.maxHp; this.maxGas=WW.CFG.maxGas; this.gas=this.maxGas; this.blade=100;
+    this.grounded=true; this.facing=Math.PI; this.attackT=0; this.attackCd=0; this.hitSet=new Set(); this.invuln=0; this.walk=0; this.boost=false;
+    this.hooks.forEach(h=>this.drop(h));
+  }
+  drop(h){ h.state='off'; h.giant=null; h.rope.visible=h.tip.visible=false; }
+  attached(){ return this.hooks.filter(h=>h.state==='on'); }
+
+  // يبحث عن أول سطح أو عملاق على طول الشعاع
+  cast(origin,dir){
+    const w=this.game.world, p=new THREE.Vector3();
+    for(let d=3;d<=WW.CFG.hookRange;d+=0.7){
+      p.copy(origin).addScaledVector(dir,d);
+      if(p.y<0.3) return null;
+      for(const g of this.game.giants)
+        if(g.state!=='dying' && p.y<g.d.h*.9 && Math.hypot(p.x-g.pos.x,p.z-g.pos.z)<g.d.h*.14) return {point:p,dist:d,giant:g};
+      if(w.heightAt(p.x,p.z)>=p.y) return {point:p,dist:d,giant:null};
+    }
+    return null;
+  }
+  // الشعاع من الكاميرا عبر علامة التصويب مع مساعدة تصويب بسيطة
+  aim(side){
+    const cam=this.game.camera, base=new THREE.Vector3(); cam.getWorldDirection(base);
+    const right=new THREE.Vector3().crossVectors(base,this.up).normalize();
+    for(const [sx,sy] of [[0,0],[1,0],[1,1],[2,0],[0,1],[3,1],[1,2],[4,2]]){
+      const dir=base.clone().addScaledVector(right,-side*sx*.07).addScaledVector(this.up,sy*.08).normalize();
+      const hit=this.cast(cam.position.clone(),dir);
+      if(hit && hit.point.distanceTo(this.pos)>4) return hit;
+    }
+    return null;
+  }
+  fire(i){
+    const h=this.hooks[i], hit=this.aim(h.side);
+    WW.Audio.hook();
+    if(!hit){ this.game.message('لا يوجد سطح في المدى',0.8); return; }
+    this.drop(h);
+    h.state='flying'; h.point.copy(hit.point); h.giant=hit.giant;
+    if(h.giant) h.off.copy(hit.point).sub(h.giant.pos);
+    h.head.copy(this.pos); h.head.y+=1.2; h.rope.visible=h.tip.visible=true;
+  }
+  release(){
+    if(!this.hooks.some(h=>h.state!=='off')) return;
+    if(this.attached().length){ this.vel.multiplyScalar(1.12); this.vel.y+=4; }
+    this.hooks.forEach(h=>this.drop(h)); WW.Audio.clank();
+  }
+  attack(){
+    if(this.attackCd>0) return;
+    this.attackT=0.42; this.attackCd=0.55; this.hitSet.clear(); WW.Audio.slash();
+    // اندفاعة مساعدة نحو البلورة القريبة
+    let best=null, bd=12;
+    for(const g of this.game.giants){
+      if(g.state==='dying') continue;
+      const d=g.napePos(this.tmp).distanceTo(this.pos);
+      if(d<bd && g.behind(this.pos)){ bd=d; best=g; }
+    }
+    if(best){
+      best.napePos(this.tmp).sub(this.pos); this.tmp.y-=0.8; this.tmp.normalize();
+      const sp=Math.max(28,this.vel.length()); this.vel.copy(this.tmp).multiplyScalar(sp);
+      this.grounded=false;
+    }
+  }
+  damage(n,from){
+    if(this.invuln>0) return;
+    this.hp=Math.max(0,this.hp-n); this.invuln=1.3; WW.Audio.hurt(); this.game.shake(1.2); this.game.flash();
+    this.tmp.copy(this.pos).sub(from).setY(0).normalize();
+    this.vel.copy(this.tmp).multiplyScalar(22); this.vel.y=12; this.grounded=false;
+    this.hooks.forEach(h=>this.drop(h));
+  }
+
+  update(dt,input){
+    const n=Math.max(1,Math.ceil(dt/(1/120)));
+    this.boost=false;
+    for(let i=0;i<n;i++) this.step(dt/n,input);
+    this.invuln-=dt; this.attackCd-=dt; this.attackT-=dt;
+    WW.Audio.gas(this.boost);
+    this.animate(dt,input);
+    this.updateRopes(dt);
+    const fx=this.game.fx;
+    if(this.boost) fx.emit(this.pos.x,this.pos.y+.8,this.pos.z,3,{color:0xeef6ff,vx:-this.vel.x*.15,vy:-this.vel.y*.15,vz:-this.vel.z*.15,spread:2.5,life:.55,size:.5,grow:1.6});
+    if(this.grounded && this.vel.length()>18) fx.emit(this.pos.x,this.pos.y+.1,this.pos.z,2,{color:0xffc04a,spread:5,vy:3,life:.3,size:.18,gravity:25});
+  }
+  step(dt,input){
+    const C=WW.CFG, v=this.vel, k=input.keys, yaw=input.yaw, pitch=input.pitch;
+    const fwd=new THREE.Vector3(Math.sin(yaw),0,Math.cos(yaw)), right=new THREE.Vector3(-Math.cos(yaw),0,Math.sin(yaw));
+    const wish=new THREE.Vector3();
+    if(k.KeyW) wish.add(fwd); if(k.KeyS) wish.sub(fwd); if(k.KeyD) wish.add(right); if(k.KeyA) wish.sub(right);
+    if(wish.lengthSq()>0) wish.normalize();
+    const shift=(k.ShiftLeft||k.ShiftRight) && this.gas>0, hooked=this.attached();
+
+    if(this.grounded && !hooked.length){
+      const sp=shift?C.runSpeed*1.75:C.runSpeed, a=Math.min(1,dt*10);
+      v.x+=(wish.x*sp-v.x)*a; v.z+=(wish.z*sp-v.z)*a;
+      if(shift && wish.lengthSq()>0){ this.gas-=C.gasDrain*.35*dt; this.boost=true; }
+      if(k.Space){ v.y=C.jumpSpeed; this.grounded=false; }
+    } else {
+      v.addScaledVector(wish,C.airAccel*dt);
+      if(shift){
+        const look=new THREE.Vector3(Math.sin(yaw)*Math.cos(pitch), Math.sin(pitch)+.22, Math.cos(yaw)*Math.cos(pitch)).normalize();
+        v.addScaledVector(look.addScaledVector(wish,.35).normalize(), C.gasThrust*dt);
+        v.y+=C.gravity*.5*dt;   // رفع يقاوم الجاذبية أثناء الاندفاع
+        this.gas-=C.gasDrain*dt; this.boost=true;
+      }
+    }
+    this.gas=Math.max(0,this.gas);
+    v.y-=C.gravity*dt;
+
+    for(const h of hooked){
+      const dir=this.tmp.copy(h.point).sub(this.pos); dir.y-=1;
+      const dist=dir.length(); if(dist<0.01) continue; dir.divideScalar(dist);
+      if(dist>3){ v.addScaledVector(dir,C.hookPull/(hooked.length>1?1.4:1)*dt); }
+      h.len=Math.max(3,Math.min(h.len,dist)-(k.Space?C.reelFast:C.reelSpeed)*dt);
+      if(dist>h.len){
+        const out=v.dot(dir);              // سالب = يبتعد عن المرساة
+        if(out<0) v.addScaledVector(dir,-out);
+        v.addScaledVector(dir,Math.min(dist-h.len,4)*14*dt);
+      }
+      if(dist<3.2) v.multiplyScalar(1-Math.min(1,dt*5));
+      this.grounded=false;
+    }
+    v.multiplyScalar(1-dt*(this.grounded?0:.12));
+    const s=v.length(); if(s>C.maxSpeed) v.multiplyScalar(C.maxSpeed/s);
+    this.collide(dt);
+  }
+  collide(dt){
+    const w=this.game.world, p=this.pos, v=this.vel, oldY=p.y, R=.45;
+    p.addScaledVector(v,dt);
+    let floor=0;
+    for(const s of w.near(p.x,p.z)){
+      if(s.dead) continue;
+      const dx=p.x-s.x, dz=p.z-s.z;
+      if(Math.abs(dx)>s.hw+R || Math.abs(dz)>s.hd+R) continue;
+      const top=w.roofY(s,p.x,p.z);
+      if(oldY>=top-1.1){ floor=Math.max(floor,top); }
+      else if(p.y<top){
+        const px=s.hw+R-Math.abs(dx), pz=s.hd+R-Math.abs(dz);
+        if(px<pz){ p.x=s.x+Math.sign(dx||1)*(s.hw+R); v.x=0; } else { p.z=s.z+Math.sign(dz||1)*(s.hd+R); v.z=0; }
+      }
+    }
+    const r=Math.hypot(p.x,p.z), Rw=WW.CFG.cityRadius;
+    if(r>Rw-R){
+      if(oldY>=WW.CFG.wallHeight-1.1){
+        floor=Math.max(floor,WW.CFG.wallHeight);
+        if(r>Rw+10){ p.x*=(Rw+10)/r; p.z*=(Rw+10)/r; }
+      } else {
+        p.x*=(Rw-R)/r; p.z*=(Rw-R)/r;
+        const nx=p.x/(Rw-R), nz=p.z/(Rw-R), o=v.x*nx+v.z*nz; if(o>0){ v.x-=nx*o; v.z-=nz*o; }
+      }
+    }
+    if(p.y<=floor){ if(v.y<-30) this.game.shake(.5); p.y=floor; if(v.y<0) v.y=0; this.grounded=true; }
+    else this.grounded = this.grounded && p.y-floor<0.5 && v.y<=0;
+    if(this.grounded && v.y<=0){ p.y=floor; }
+    // أجسام العمالقة صلبة
+    for(const g of this.game.giants){
+      if(g.state==='dying') continue;
+      const rad=g.d.h*.12+R, dx=p.x-g.pos.x, dz=p.z-g.pos.z, d=Math.hypot(dx,dz);
+      if(d<rad && d>0.001 && p.y<g.d.h*.74){ p.x=g.pos.x+dx/d*rad; p.z=g.pos.z+dz/d*rad; v.x*=.9; v.z*=.9; }
+    }
+  }
+  updateRopes(dt){
+    const from=new THREE.Vector3();
+    for(const h of this.hooks){
+      if(h.state==='off') continue;
+      if(h.giant){
+        if(h.giant.state==='dying'){ this.drop(h); continue; }
+        h.point.copy(h.giant.pos).add(h.off);
+      }
+      if(h.state==='flying'){
+        this.tmp.copy(h.point).sub(h.head);
+        const d=this.tmp.length(), move=WW.CFG.hookSpeed*dt;
+        if(d<=move){
+          h.state='on'; h.head.copy(h.point); h.len=this.pos.distanceTo(h.point);
+          const boost=h.point.clone().sub(this.pos).normalize(); this.vel.addScaledVector(boost,13);   // دفعة الانطلاق
+          if(this.grounded){ this.vel.y=Math.max(this.vel.y,11); this.grounded=false; }
+          WW.Audio.clank(); this.game.fx.emit(h.point.x,h.point.y,h.point.z,18,{color:0xffc04a,spread:8,life:.35,size:.22,gravity:20});
+        } else h.head.addScaledVector(this.tmp,move/d);
+      } else h.head.copy(h.point);
+      from.set(this.pos.x+Math.cos(this.facing)*.42*h.side, this.pos.y+.95, this.pos.z-Math.sin(this.facing)*.42*h.side);
+      this.tmp.copy(h.head).sub(from); const len=this.tmp.length()||.01; this.tmp.divideScalar(len);
+      h.rope.position.copy(from).addScaledVector(this.tmp,len/2); h.rope.scale.set(1,len,1);
+      h.rope.quaternion.setFromUnitVectors(this.up,this.tmp);
+      h.tip.position.copy(h.head); h.tip.quaternion.copy(h.rope.quaternion);
+    }
+  }
+  animate(dt,input){
+    const m=this.model, v=this.vel, hs=Math.hypot(v.x,v.z), ease=Math.min(1,dt*14);
+    if(hs>1.5){
+      let d=Math.atan2(v.x,v.z)-this.facing; d=Math.atan2(Math.sin(d),Math.cos(d)); this.facing+=d*Math.min(1,dt*12);
+    }
+    m.root.position.copy(this.pos); m.root.rotation.y=this.facing;
+    const set=(j,x,z)=>{ j.rotation.x+=(x-j.rotation.x)*ease; if(z!==undefined) j.rotation.z+=(z-j.rotation.z)*ease; };
+    let lean=0, bob=1.05, aL=[0,.12], aR=[0,-.12], eL=-.25, eR=-.25, lL=0, lR=0, kL=.05, kR=.05;
+    if(this.grounded){
+      if(hs>1){
+        this.walk+=dt*(5+hs*.65); const s=Math.sin(this.walk), c=Math.cos(this.walk);
+        lL=s*.95; lR=-s*.95; kL=.2+Math.max(0,c)*1.3; kR=.2+Math.max(0,-c)*1.3;
+        aL=[-s*.9,.2]; aR=[s*.9,-.2]; eL=eR=-1; lean=.22; bob=1.05+Math.abs(c)*.09;
+      } else bob=1.05+Math.sin(performance.now()*.002)*.015;
+    } else {
+      const hooked=this.attached().length;
+      lean=WW.clamp(hs*.018,0,.9);
+      aL=[hooked?.7:-.2, hooked?.5:1.1]; aR=[hooked?.7:-.2, hooked?-.5:-1.1];
+      if(v.y>2){ lL=-.7; kL=1.2; lR=.25; kR=.6; } else { lL=.15; kL=.5; lR=-.3; kR=.9; }
+    }
+    let spin=0;
+    if(this.attackT>0){
+      const t=1-this.attackT/.42;
+      aL=[-2.6+t*3.4,.3]; aR=[-2.6+t*3.4,-.3]; eL=eR=-.2;
+      if(!this.grounded) spin=t*Math.PI*4;
+    }
+    set(m.body,lean); m.body.position.y=bob; m.torso.rotation.y=spin;
+    set(m.armL.up,aL[0],aL[1]); set(m.armR.up,aR[0],aR[1]); set(m.armL.low,eL); set(m.armR.low,eR);
+    set(m.legL.up,lL); set(m.legR.up,lR); set(m.legL.low,kL); set(m.legR.low,kR);
+    const now=performance.now()*.012;
+    m.tail.forEach((j,i)=>{ j.rotation.x=Math.sin(now-i)*.18 - (i===0?WW.clamp(.8-v.length()*.05,-.1,.8):0); j.rotation.y=Math.cos(now*.7-i)*.15; });
+    m.root.visible = this.invuln<=0 || Math.floor(this.invuln*12)%2===0;
+  }
+};
+</script>
+<script>
+'use strict';
+// العمالقة الحجريون: ذكاء اصطناعي ومشي وهجوم وتحطيم المنازل
+WW.Giant = class {
+  constructor(game,type,x,z){
+    this.game=game; this.type=type; this.d=WW.GIANTS[type]; this.hp=this.d.hp;
+    this.model=WW.Models.colossus(type); game.scene.add(this.model.root);
+    this.pos=new THREE.Vector3(x,0,z); this.yaw=Math.atan2(-x,-z);
+    this.state='walk'; this.t=0; this.walk=Math.random()*6; this.lastSin=0; this.roarT=WW.rand(1,6); this.hitDone=false;
+    this.wander=new THREE.Vector3(WW.rand(-60,60),0,WW.rand(-60,60));
+  }
+  forward(out){ return out.set(Math.sin(this.yaw),0,Math.cos(this.yaw)); }
+  drop(){ return this.state==='kneel'?this.d.h*.17:0; }
+  napePos(out){
+    const h=this.d.h;
+    return out.set(this.pos.x-Math.sin(this.yaw)*h*.085, h*.80-this.drop(), this.pos.z-Math.cos(this.yaw)*h*.085);
+  }
+  behind(p){ const dx=p.x-this.pos.x, dz=p.z-this.pos.z, d=Math.hypot(dx,dz)||1; return (dx*Math.sin(this.yaw)+dz*Math.cos(this.yaw))/d<0.35; }
+  near(){ return WW.clamp(1-this.pos.distanceTo(this.game.player.pos)/110,0,1); }
+
+  // يعيد true إذا سقط العملاق
+  hit(power){
+    this.hp-=power;
+    if(this.hp<=0){ this.state='dying'; this.t=0; WW.Audio.roar(1); return true; }
+    this.state='stagger'; this.t=1.1; WW.Audio.roar(.7); return false;
+  }
+  kneel(){ if(this.state!=='kneel' && this.state!=='dying'){ this.state='kneel'; this.t=4; return true; } return false; }
+
+  update(dt){
+    const pl=this.game.player, d=this.d, m=this.model;
+    const dx=pl.pos.x-this.pos.x, dz=pl.pos.z-this.pos.z, dist=Math.hypot(dx,dz);
+    let moving=false;
+    m.crystal.rotation.y+=dt*2; const pulse=1+Math.sin(performance.now()*.006)*.12; m.halo.scale.set(pulse,pulse,pulse);
+    if(this.state==='dying'){
+      this.t+=dt;
+      m.root.rotation.x=Math.min(1.45,this.t*this.t*.9); m.root.position.y=-Math.max(0,this.t-1.8)*d.h*.18;
+      if(Math.random()<.5) this.game.fx.emit(this.pos.x+WW.rand(-3,3),WW.rand(0,d.h*.5),this.pos.z+WW.rand(-3,3),3,{color:0xd9d2c3,spread:3,vy:4,life:1.4,size:2,grow:3});
+      return this.t>3.6;
+    }
+    this.roarT-=dt;
+    if(this.roarT<=0){ this.roarT=WW.rand(7,14); WW.Audio.roar(this.near()); }
+
+    if(this.state==='stagger'||this.state==='kneel'){ this.t-=dt; if(this.t<=0) this.state='walk'; }
+    else if(this.state==='attack'){
+      this.t+=dt;
+      if(this.t>.85 && !this.hitDone){
+        this.hitDone=true; WW.Audio.footstep(this.near()*.9);
+        const reach=d.h*.55;
+        if(dist<reach && pl.pos.y<d.h*.95 && !this.behind(pl.pos)) pl.damage(d.dmg,this.pos);
+        const fx=this.pos.x+Math.sin(this.yaw)*d.h*.35, fz=this.pos.z+Math.cos(this.yaw)*d.h*.35;
+        this.game.fx.emit(fx,1,fz,24,{color:0xcbbfa6,spread:8,vy:4,life:.8,size:1.4,grow:2,gravity:8});
+        this.smash(fx,fz,d.h*.2);
+      }
+      if(this.t>1.8) this.state='walk';
+    } else {
+      const chase=dist<130;
+      if(!chase && this.pos.distanceTo(this.wander)<10) this.wander.set(WW.rand(-150,150),0,WW.rand(-150,150));
+      const tx=chase?dx:this.wander.x-this.pos.x, tz=chase?dz:this.wander.z-this.pos.z;
+      let turn=Math.atan2(tx,tz)-this.yaw; turn=Math.atan2(Math.sin(turn),Math.cos(turn));
+      this.yaw+=WW.clamp(turn,-dt*1.3,dt*1.3);
+      if(chase && dist<d.h*.45 && pl.pos.y<d.h && Math.abs(turn)<.9){ this.state='attack'; this.t=0; this.hitDone=false; WW.Audio.roar(this.near()*.6); }
+      else if(dist>d.h*.25){
+        const sp=d.speed*(chase?1:.55)*dt;
+        this.pos.x+=Math.sin(this.yaw)*sp; this.pos.z+=Math.cos(this.yaw)*sp; moving=true;
+      }
+    }
+    this.blockByWorld();
+    this.animate(dt,moving);
+    return false;
+  }
+  smash(x,z,r){
+    const w=this.game.world;
+    for(const s of w.near(x,z)){
+      if(!s.house||s.dead||s.h>this.d.h*.9) continue;
+      if(Math.abs(x-s.x)<s.hw+r && Math.abs(z-s.z)<s.hd+r && w.destroy(s)){
+        this.game.fx.emit(s.x,s.h*.5,s.z,70,{color:0xb9a98d,spread:9,vy:5,life:1.6,size:2.2,grow:3,gravity:6});
+        WW.Audio.footstep(this.near()); this.game.shake(this.near()*.8);
+      }
+    }
+  }
+  blockByWorld(){
+    const rad=this.d.h*.14, p=this.pos;
+    this.smash(p.x,p.z,rad*.5);
+    for(const s of this.game.world.near(p.x,p.z)){
+      if(s.dead) continue;
+      const dx=p.x-s.x, dz=p.z-s.z, px=s.hw+rad-Math.abs(dx), pz=s.hd+rad-Math.abs(dz);
+      if(px>0&&pz>0){ if(px<pz) p.x+=Math.sign(dx||1)*px; else p.z+=Math.sign(dz||1)*pz; this.yaw+=.02; }
+    }
+    for(const o of this.game.giants){
+      if(o===this||o.state==='dying') continue;
+      const dx=p.x-o.pos.x, dz=p.z-o.pos.z, d=Math.hypot(dx,dz), min=(this.d.h+o.d.h)*.18;
+      if(d<min&&d>.01){ p.x+=dx/d*(min-d)*.5; p.z+=dz/d*(min-d)*.5; }
+    }
+    const r=Math.hypot(p.x,p.z), max=WW.CFG.cityRadius-rad-4; if(r>max){ p.x*=max/r; p.z*=max/r; }
+  }
+  animate(dt,moving){
+    const m=this.model, ease=Math.min(1,dt*7), u=this.d.h/10;
+    m.root.position.copy(this.pos); m.root.rotation.y=this.yaw;
+    const set=(j,x,z)=>{ j.rotation.x+=(x-j.rotation.x)*ease; if(z!==undefined) j.rotation.z+=(z-j.rotation.z)*ease; };
+    let hip=4.3, lean=.08, aL=0, aR=0, zL=.12, zR=-.12, lL=0, lR=0, kL=0, kR=0, eL=-.2, eR=-.2, nod=0;
+    if(moving){
+      this.walk+=dt*this.d.speed/(u*1.35);
+      const s=Math.sin(this.walk), c=Math.cos(this.walk);
+      lL=s*.55; lR=-s*.55; kL=Math.max(0,c)*.8; kR=Math.max(0,-c)*.8; aL=-s*.45; aR=s*.45; hip=4.3+Math.abs(c)*.18; lean=.14;
+      if(s*this.lastSin<0){
+        const near=this.near(); WW.Audio.footstep(near*near*.8); if(near>.55) this.game.shake((near-.55)*.6);
+        this.game.fx.emit(this.pos.x,.4,this.pos.z,10,{color:0xc9bea8,spread:5,vy:2,life:.7,size:1.2,grow:2});
+      }
+      this.lastSin=s;
+    }
+    if(this.state==='attack'){
+      if(this.t<.85){ aL=aR=-2.7; eL=eR=-.4; lean=-.15; } else { aL=aR=-.6; eL=eR=-.1; lean=.65; }
+    } else if(this.state==='kneel'){ hip=2.6; lL=-1.3; kL=1.5; lR=.2; kR=1.7; lean=.3; nod=.45; aL=aR=-.3; }
+    else if(this.state==='stagger'){ lean=-.28; aL=aR=.5; zL=.7; zR=-.7; nod=-.3; }
+    m.hips.position.y+=(hip-m.hips.position.y)*ease;
+    set(m.torso,lean); set(m.head,nod);
+    set(m.armL.up,aL,zL); set(m.armR.up,aR,zR); set(m.armL.low,eL); set(m.armR.low,eR);
+    set(m.legL.up,lL); set(m.legR.up,lR); set(m.legL.low,kL); set(m.legR.low,kR);
+  }
+  dispose(){
+    this.game.scene.remove(this.model.root);
+    this.model.root.traverse(o=>{ if(o.geometry) o.geometry.dispose(); if(o.material) o.material.dispose(); });
+  }
+};
+</script>
+<script>
+'use strict';
+// حلقة اللعبة والكاميرا والقتال والمهمات والواجهات
+WW.$ = id=>document.getElementById(id);
+WW.fail = msg=>{ WW.$('errText').textContent=msg; WW.$('error').classList.remove('hidden'); };
+window.addEventListener('error',e=>WW.fail(e.message+' ('+(e.filename||'').split('/').pop()+':'+e.lineno+')'));
+
+WW.Game = class {
+  constructor(){
+    const $=WW.$;
+    this.renderer=new THREE.WebGLRenderer({canvas:$('game'),antialias:true,powerPreference:'high-performance'});
+    this.renderer.shadowMap.enabled=true; this.renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+    this.scene=new THREE.Scene(); this.scene.fog=new THREE.Fog(0xcfc3b4,90,520);
+    this.camera=new THREE.PerspectiveCamera(68,1,.2,1600);
+    this.scene.add(new THREE.HemisphereLight(0xbcd8ff,0x7a6550,.75));
+    this.sun=new THREE.DirectionalLight(0xffe0b0,.85); this.sun.castShadow=true;
+    const sc=this.sun.shadow.camera; sc.left=sc.bottom=-75; sc.right=sc.top=75; sc.far=320;
+    this.sun.shadow.mapSize.set(2048,2048); this.sun.shadow.bias=-.0008;
+    this.scene.add(this.sun,this.sun.target);
+    this.world=new WW.World(this.scene); this.fx=new WW.FX(this.scene);
+    this.giants=[]; this.player=new WW.Player(this);
+    this.input={keys:{},yaw:Math.PI,pitch:-.05,sens:1,drag:false};
+    this.state='menu'; this.back='menu'; this.quality='high'; this.shakeAmt=0; this.msgT=0; this.hudT=0;
+    this.camPos=new THREE.Vector3(); this.tmp=new THREE.Vector3(); this.score=0; this.kills=0;
+    this.bind(); this.resize(); this.showBest();
+    this.last=performance.now(); this.frames=0; this.slow=0;
+    requestAnimationFrame(t=>this.loop(t));
+  }
+  bind(){
+    const $=WW.$, canvas=$('game'), inp=this.input;
+    addEventListener('resize',()=>this.resize());
+    document.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>{ b.blur(); this.action(b.dataset.act); }));
+    $('pauseBtn').addEventListener('click',()=>this.pause());
+    addEventListener('keydown',e=>{
+      if(['Space','ShiftLeft','KeyW','KeyA','KeyS','KeyD'].includes(e.code)&&this.state==='play') e.preventDefault();
+      if((e.code==='Escape'||e.code==='KeyP')&&!e.repeat){
+        if(this.state==='play') this.pause(); else if(this.state==='pause' && !$('pause').classList.contains('hidden') && e.code==='KeyP') this.resume();
+        return;
+      }
+      if(this.state!=='play') return;
+      inp.keys[e.code]=true;
+      if(e.repeat) return;
+      if(e.code==='KeyQ') this.player.fire(0);
+      if(e.code==='KeyE') this.player.fire(1);
+      if(e.code==='KeyR') this.player.release();
+    });
+    addEventListener('keyup',e=>{ inp.keys[e.code]=false; });
+    addEventListener('blur',()=>{ inp.keys={}; if(this.state==='play') this.pause(); });
+    canvas.addEventListener('mousedown',e=>{
+      if(this.state!=='play') return;
+      if(this.touch) return;
+      if(!document.pointerLockElement) this.lock();
+      inp.drag=true; if(e.button===0) this.player.attack();
+    });
+    addEventListener('mouseup',()=>inp.drag=false);
+    addEventListener('contextmenu',e=>e.preventDefault());
+    addEventListener('mousemove',e=>{
+      if(this.state!=='play'||!(document.pointerLockElement||inp.drag)) return;
+      inp.yaw-=e.movementX*.0022*inp.sens;
+      inp.pitch=WW.clamp(inp.pitch-e.movementY*.0022*inp.sens,-1.25,1.2);
+    });
+    document.addEventListener('pointerlockchange',()=>{ if(!document.pointerLockElement && this.state==='play') this.pause(); });
+    const vol=()=>WW.Audio.setVolumes(+$('sMusic').value,+$('sSfx').value);
+    $('sMusic').oninput=vol; $('sSfx').oninput=vol;
+    $('sSens').oninput=e=>inp.sens=+e.target.value;
+    $('sQual').onchange=e=>this.setQuality(e.target.value);
+  }
+  lock(){
+    if(this.touch) return;
+    try{ const p=WW.$('game').requestPointerLock(); if(p&&p.catch) p.catch(()=>{}); }catch(e){ /* السحب بالماوس بديل */ }
+  }
+  // في وضع الطول على الهاتف ندير اللعبة كلها ٩٠ درجة لتبقى أفقية
+  view(){
+    this.rot=!!this.touch && innerHeight>innerWidth;
+    const w=this.rot?innerHeight:innerWidth, h=this.rot?innerWidth:innerHeight, b=document.body;
+    if(this.touch){ b.classList.toggle('rot',this.rot); b.style.width=w+'px'; b.style.height=h+'px'; }
+    this.vw=w; this.vh=h; return [w,h];
+  }
+  resize(){
+    this.renderer.setPixelRatio(this.quality==='high'?Math.min(devicePixelRatio||1,1.6):(this.touch?Math.min(devicePixelRatio||1,1.3):.75));
+    const [w,h]=this.view();
+    this.renderer.setSize(w,h,false);
+    this.camera.aspect=w/h; this.camera.updateProjectionMatrix();
+  }
+  setQuality(q){ this.quality=q; WW.$('sQual').value=q; this.sun.castShadow=q==='high'; this.resize(); }
+  screen(id){
+    for(const s of ['menu','help','settings','pause','end']) WW.$(s).classList.toggle('hidden',s!==id);
+  }
+  action(a){
+    if(a==='start') this.start();
+    else if(a==='resume') this.resume();
+    else if(a==='menu'){ this.state='menu'; this.clearGiants(); WW.Audio.playing=false; WW.$('hud').classList.add('hidden'); this.screen('menu'); this.showBest(); }
+    else if(a==='help'||a==='settings'){ this.back=this.state==='pause'?'pause':'menu'; this.screen(a); }
+    else if(a==='back') this.screen(this.back);
+  }
+  showBest(){
+    let b=0; try{ b=+localStorage.getItem('ww_best')||0; }catch(e){}
+    WW.$('best').textContent=b?'أفضل نتيجة: '+b:'';
+  }
+  clearGiants(){ this.giants.forEach(g=>g.dispose()); this.giants.length=0; }
+  start(){
+    WW.Audio.init(); WW.Audio.setVolumes(+WW.$('sMusic').value,+WW.$('sSfx').value);
+    // إعادة بناء المدينة إن تحطم منها شيء
+    if(this.world.solids.some(s=>s.dead)) this.rebuild();
+    this.clearGiants(); this.player.reset(); this.input.keys={}; this.input.yaw=Math.PI; this.input.pitch=-.05;
+    this.score=0; this.kills=0; this.combo=0; this.comboT=0; this.mi=0;
+    this.startMission(); this.screen(null); WW.$('hud').classList.remove('hidden');
+    this.state='play'; WW.Audio.playing=true; this.lock(); this.camPos.set(0,6,24);
+  }
+  rebuild(){
+    const keep=new Set([this.player.model.root,this.sun,this.sun.target]);
+    this.player.hooks.forEach(h=>{ keep.add(h.rope); keep.add(h.tip); });
+    for(const o of [...this.scene.children]) if(!keep.has(o) && !o.isHemisphereLight){ this.scene.remove(o); if(o.geometry) o.geometry.dispose(); }
+    this.world=new WW.World(this.scene); this.fx=new WW.FX(this.scene);
+  }
+  startMission(){
+    const m=WW.MISSIONS[this.mi]; this.timeLeft=m.time; this.nextT=0; this.clearGiants();
+    m.spawn.forEach((type,i)=>{
+      const base=this.mi===0?55:100, a=Math.PI+(i-(m.spawn.length-1)/2)*.8;
+      // في الشوارع: منتصف المسافة بين صفوف المباني
+      const x=Math.round((Math.sin(a)*(base+i*9)-18)/36)*36+18, z=Math.round((Math.cos(a)*(base+i*9)-18)/36)*36+18;
+      this.giants.push(new WW.Giant(this,type,x,z));
+    });
+    this.mTotal=m.spawn.length;
+    this.message(m.title,3.5); WW.Audio.roar(.8);
+  }
+  pause(){
+    if(this.state!=='play') return;
+    this.state='pause'; this.input.keys={}; this.screen('pause'); WW.Audio.gas(false); WW.Audio.playing=false;
+    if(document.pointerLockElement) document.exitPointerLock();
+  }
+  resume(){ this.screen(null); this.state='play'; WW.Audio.init(); WW.Audio.playing=true; this.lock(); this.last=performance.now(); }
+  end(win,why){
+    this.state='end'; WW.Audio.gas(false); WW.Audio.playing=false;
+    if(win){ this.score+=Math.round(this.player.hp*10); WW.Audio.chime(); }
+    try{ if(this.score>(+localStorage.getItem('ww_best')||0)) localStorage.setItem('ww_best',this.score); }catch(e){}
+    WW.$('endTitle').textContent=win?'النصر! المدينة آمنة':'سقطت المدينة';
+    WW.$('endText').textContent=`${why||''} النقاط: ${this.score} · العمالقة: ${this.kills}`;
+    this.screen('end'); WW.$('hud').classList.add('hidden');
+    if(document.pointerLockElement) document.exitPointerLock();
+  }
+  message(t,s){ const m=WW.$('msg'); m.textContent=t; m.classList.add('show'); this.msgT=s||2; }
+  shake(a){ this.shakeAmt=Math.min(1.6,Math.max(this.shakeAmt,a)); }
+  flash(){ WW.$('damage').style.opacity=1; }
+
+  combat(){
+    const p=this.player;
+    if(p.attackT<=0||p.attackT>.38) return;
+    const c=p.pos.clone(); c.y+=1;
+    for(const g of this.giants){
+      if(g.state==='dying'||p.hitSet.has(g)) continue;
+      const nape=g.napePos(this.tmp), h=g.d.h;
+      const onNape=nape.distanceTo(c)<2.2+h*.14 && g.behind(p.pos);
+      const onLeg=!onNape && c.y<h*.3 && Math.hypot(c.x-g.pos.x,c.z-g.pos.z)<h*.12+2.5;
+      if(!onNape&&!onLeg) continue;
+      p.hitSet.add(g);
+      if(p.blade<=0){ this.message('السيفان مكسوران! عُد إلى نقطة الإمداد'); WW.Audio.clang(); continue; }
+      const speed=p.vel.length();
+      p.blade=Math.max(0,p.blade-(g.d.hp>1?12:8));
+      WW.Audio.clang(); this.fx.emit(c.x,c.y,c.z,30,{color:0xffffff,spread:14,life:.3,size:.35});
+      if(onLeg){ if(g.kneel()){ this.message('ركع العملاق! اضرب البلورة'); this.score+=20; this.shake(.6); } continue; }
+      this.fx.emit(nape.x,nape.y,nape.z,60,{color:0xffa21f,spread:13,life:.8,size:.55,gravity:14});
+      this.shake(1.3);
+      const fast=speed>=WW.CFG.killSpeed;
+      if(g.hit(fast?1:.5)){
+        this.kills++; this.combo=this.comboT>0?this.combo+1:1; this.comboT=14;
+        const bonus=Math.round(speed*2), pts=g.d.score*Math.min(this.combo,5)+bonus;
+        this.score+=pts; p.gas=Math.min(p.maxGas,p.gas+15);
+        this.message(`سقط ${g.d.name}! +${pts}`);
+      } else this.message(fast?'ضربة قوية! أعد الكرّة':'الضربة ضعيفة، زِد سرعتك',1.4);
+      // ارتداد بعيداً عن العملاق
+      p.vel.multiplyScalar(.45); p.vel.y=13; p.invuln=Math.max(p.invuln,.0);
+      p.hooks.forEach(k=>{ if(k.giant===g) p.drop(k); });
+    }
+  }
+  supplies(dt){
+    const p=this.player;
+    for(const s of this.world.supplies){
+      if(Math.hypot(p.pos.x-s.x,p.pos.z-s.z)<5 && p.pos.y<6){
+        if(p.gas<p.maxGas-1||p.blade<99||p.hp<99) this.message('جارٍ الإمداد…',.4);
+        p.gas=Math.min(p.maxGas,p.gas+45*dt); p.blade=Math.min(100,p.blade+55*dt); p.hp=Math.min(WW.CFG.maxHp,p.hp+18*dt);
+      }
+    }
+    // استعادة بطيئة للغاز على الأرض حتى لا يعلق اللاعب
+    if(p.grounded && p.gas<25) p.gas+=2.5*dt;
+  }
+  missionLogic(dt){
+    this.comboT-=dt; this.timeLeft-=dt;
+    for(let i=this.giants.length-1;i>=0;i--)
+      if(this.giants[i].update(dt)){ this.giants[i].dispose(); this.giants.splice(i,1); }
+    if(this.player.hp<=0) return this.end(false,'نفدت صحتك.');
+    if(!this.giants.length){
+      if(!this.nextT){
+        this.nextT=4; const bonus=500+Math.round(this.timeLeft)*3; this.score+=bonus; WW.Audio.chime();
+        this.message(`اكتملت المهمة! مكافأة +${bonus} وسعة غاز أكبر`,4);
+        const p=this.player; p.maxGas+=20; p.gas=p.maxGas; p.blade=100; p.hp=Math.min(WW.CFG.maxHp,p.hp+40);
+      }
+      this.nextT-=dt;
+      if(this.nextT<=0){ this.mi++; if(this.mi>=WW.MISSIONS.length) return this.end(true); this.startMission(); }
+    } else if(this.timeLeft<=0) return this.end(false,'انتهى الوقت.');
+  }
+  updateCamera(dt){
+    const p=this.player, i=this.input, cam=this.camera;
+    const dir=new THREE.Vector3(Math.sin(i.yaw)*Math.cos(i.pitch),Math.sin(i.pitch),Math.cos(i.yaw)*Math.cos(i.pitch));
+    const target=p.pos.clone(); target.y+=2.3;
+    const speed=p.vel.length(), dist=7+Math.min(4,speed*.07);
+    let d=1;
+    for(;d<dist;d+=.4){
+      const x=target.x-dir.x*d, y=target.y-dir.y*d, z=target.z-dir.z*d;
+      if(y<.4||this.world.heightAt(x,z)+.3>y) break;
+    }
+    const want=target.clone().addScaledVector(dir,-Math.min(d,dist));
+    this.camPos.lerp(want,Math.min(1,dt*18));
+    cam.position.copy(this.camPos);
+    this.shakeAmt=Math.max(0,this.shakeAmt-dt*2.6);
+    const s=this.shakeAmt*.45; cam.position.x+=WW.rand(-s,s); cam.position.y+=WW.rand(-s,s);
+    cam.lookAt(this.camPos.x+dir.x*20,this.camPos.y+dir.y*20,this.camPos.z+dir.z*20);
+    const fov=68+WW.clamp((speed-15)*.45,0,20);
+    cam.fov+=(fov-cam.fov)*Math.min(1,dt*5); cam.updateProjectionMatrix();
+    WW.$('speedlines').style.opacity=WW.clamp((speed-28)/35,0,.8);
+  }
+  hud(dt){
+    const $=WW.$, p=this.player;
+    const set=(id,v,max)=>{ $(id+'Bar').style.width=(v/max*100)+'%'; $(id+'Num').textContent=Math.ceil(v); };
+    set('hp',p.hp,WW.CFG.maxHp); set('gas',p.gas,p.maxGas); set('blade',p.blade,100);
+    $('score').textContent=this.score; $('kills').textContent=this.kills; $('speed').textContent=Math.round(p.vel.length());
+    $('combo').textContent=this.comboT>0&&this.combo>1?'سلسلة ×'+this.combo:'';
+    $('mTitle').textContent=WW.MISSIONS[Math.min(this.mi,2)].title;
+    $('mGoal').textContent=`أسقط العمالقة: ${this.mTotal-this.giants.filter(g=>g.state!=='dying').length} / ${this.mTotal}`;
+    const t=Math.max(0,Math.ceil(this.timeLeft)); $('mTime').textContent=`الوقت ${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;
+    $('hookL').classList.toggle('on',p.hooks[0].state!=='off'); $('hookR').classList.toggle('on',p.hooks[1].state!=='off');
+    this.hudT-=dt;
+    if(this.hudT<=0){ this.hudT=.12; $('crosshair').classList.toggle('can',!!p.aim(0)); this.minimap(); }
+    // علامة على أقرب نقطة ضعف
+    let best=null,bd=1e9;
+    for(const g of this.giants){ const d=g.pos.distanceTo(p.pos); if(g.state!=='dying'&&d<bd){bd=d;best=g;} }
+    const mk=$('marker');
+    if(best){
+      const v=best.napePos(this.tmp); v.y+=best.d.h*.3; v.project(this.camera);
+      let x=v.x,y=v.y; if(v.z>1){ x=-x; y=-1; }
+      mk.classList.remove('hidden');
+      mk.style.left=(WW.clamp(x,-.92,.92)*.5+.5)*this.vw+'px'; mk.style.top=(-WW.clamp(y,-.85,.85)*.5+.5)*this.vh+'px';
+      mk.textContent='◆ '+Math.round(bd)+'m';
+    } else mk.classList.add('hidden');
+  }
+  minimap(){
+    const c=WW.$('minimap').getContext('2d'), p=this.player.pos, k=82/WW.CFG.cityRadius, yaw=this.input.yaw;
+    c.clearRect(0,0,170,170); c.save(); c.translate(85,85); c.rotate(yaw-Math.PI);
+    const dot=(x,z,col,r)=>{ c.fillStyle=col; c.beginPath(); c.arc(x*k,z*k,r,0,7); c.fill(); };
+    c.strokeStyle='#cbbf9f'; c.lineWidth=3; c.beginPath(); c.arc(0,0,82,0,7); c.stroke();
+    this.world.supplies.forEach(s=>dot(s.x,s.z,'#7dffb0',4));
+    this.giants.forEach(g=>g.state!=='dying'&&dot(g.pos.x,g.pos.z,'#ff5d45',2+g.d.h*.18));
+    dot(p.x,p.z,'#fff',3.5); c.restore();
+  }
+  loop(now){
+    requestAnimationFrame(t=>this.loop(t));
+    const raw=(now-this.last)/1000, dt=WW.clamp(raw,0,.05); this.last=now;
+    if(this.state==='play'){
+      this.player.update(dt,this.input);
+      this.combat(); this.supplies(dt); this.missionLogic(dt);
+      this.world.update(dt); this.fx.update(dt); this.updateCamera(dt);
+      if(this.state==='play') this.hud(dt);
+      WW.Audio.update();
+      if(this.msgT>0&&(this.msgT-=dt)<=0) WW.$('msg').classList.remove('show');
+      const dm=WW.$('damage'); dm.style.opacity=Math.max(0,(+dm.style.opacity||0)-dt*1.8);
+      // خفض الجودة تلقائياً إن كان الجهاز بطيئاً
+      if(this.quality==='high'){ this.frames++; this.slow+=raw; if(this.frames>=120){ if(this.slow/this.frames>1/32){ this.setQuality('low'); this.message('خُفِّضت الجودة لتحسين الأداء'); } this.frames=0; this.slow=0; } }
+    } else if(this.state==='menu'){
+      const a=now*.00006; this.camera.position.set(Math.sin(a)*120,62,Math.cos(a)*120); this.camera.lookAt(0,15,0);
+      this.world.update(dt);
+    }
+    this.sun.position.copy(this.player.pos).add(this.tmp.set(70,110,45)); this.sun.target.position.copy(this.player.pos);
+    this.world.sky.position.copy(this.camera.position);
+    this.renderer.render(this.scene,this.camera);
+  }
+};
+
+addEventListener('load',()=>{
+  if(!window.THREE) return WW.fail('تعذّر تحميل مكتبة Three.js. تأكد من اتصال الإنترنت ثم أعد تحميل الصفحة.');
+  try{ WW.game=new WW.Game(); }
+  catch(e){ console.error(e); WW.fail('تعذّر تشغيل اللعبة (تأكد أن المتصفح يدعم WebGL): '+e.message); }
+});
+</script>
+<script>
+'use strict';
+// تحكم اللمس للهاتف: عصا حركة + سحب للكاميرا + أزرار
+addEventListener('load',()=>{
+  const g=WW.game;
+  if(!g || !(matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints>0)) return;
+  g.touch=true; document.body.classList.add('touch'); g.setQuality('low'); g.input.sens=1;
+  const hud=WW.$('hud'), keys=()=>g.input.keys, playing=()=>g.state==='play';
+  const el=(id,txt)=>{ const d=document.createElement('div'); d.id=id; if(txt) d.textContent=txt; hud.appendChild(d); return d; };
+  const look=el('look'), stick=el('stick'), knob=document.createElement('i'); stick.appendChild(knob);
+
+  const local=(dx,dy)=>g.rot?[dy,-dx]:[dx,dy];
+  g.resize();
+
+  // الكاميرا: اسحب في أي مكان فارغ
+  let lid=null, lx=0, ly=0;
+  look.addEventListener('pointerdown',e=>{ e.preventDefault(); if(lid!==null) return; lid=e.pointerId; lx=e.clientX; ly=e.clientY; look.setPointerCapture(lid); });
+  look.addEventListener('pointermove',e=>{
+    if(e.pointerId!==lid||!playing()) return;
+    const [dx,dy]=local(e.clientX-lx,e.clientY-ly);
+    g.input.yaw-=dx*.0065*g.input.sens;
+    g.input.pitch=WW.clamp(g.input.pitch-dy*.005*g.input.sens,-1.25,1.2);
+    lx=e.clientX; ly=e.clientY;
+  });
+  const endLook=e=>{ if(e.pointerId===lid) lid=null; };
+  look.addEventListener('pointerup',endLook); look.addEventListener('pointercancel',endLook);
+
+  // عصا الحركة
+  let sid=null;
+  const move=(x,y)=>{ const k=keys(); k.KeyW=y<-.35; k.KeyS=y>.35; k.KeyA=x<-.35; k.KeyD=x>.35; knob.style.transform=`translate(${x*38}px,${y*38}px)`; };
+  const track=e=>{
+    if(e.pointerId!==sid) return;
+    const r=stick.getBoundingClientRect(); let [x,y]=local(e.clientX-r.left-r.width/2, e.clientY-r.top-r.height/2); x/=45; y/=45;
+    const d=Math.hypot(x,y); if(d>1){ x/=d; y/=d; } move(x,y);
+  };
+  stick.addEventListener('pointerdown',e=>{ e.preventDefault(); if(!playing()) return; sid=e.pointerId; stick.setPointerCapture(sid); track(e); });
+  stick.addEventListener('pointermove',track);
+  const endStick=e=>{ if(e.pointerId===sid){ sid=null; move(0,0); } };
+  stick.addEventListener('pointerup',endStick); stick.addEventListener('pointercancel',endStick);
+
+  // الأزرار
+  const button=(id,label,down,up)=>{
+    const b=el(id,label); b.className='tbtn';
+    b.addEventListener('pointerdown',e=>{ e.preventDefault(); if(!playing()) return; b.setPointerCapture(e.pointerId); b.classList.add('down'); down(); });
+    const end=()=>{ b.classList.remove('down'); if(up) up(); };
+    b.addEventListener('pointerup',end); b.addEventListener('pointercancel',end);
+  };
+  button('tAttack','⚔ ضربة',()=>g.player.attack());
+  button('tJump','قفز/سحب',()=>keys().Space=true,()=>keys().Space=false);
+  button('tGas','غاز',()=>keys().ShiftLeft=true,()=>keys().ShiftLeft=false);
+  button('tHookL','خطاف ◀',()=>g.player.fire(0));
+  button('tHookR','▶ خطاف',()=>g.player.fire(1));
+  button('tRel','تحرير',()=>g.player.release());
+});
+</script>
+
+
+<script>
+'use strict';
+// مشاهد القصة: الفصل الأول محفوظ كملخص سينمائي للأحداث المؤسسة، والثاني يتابع حياة آدم وتدريبه.
+WW.STORY = [
+[
+{c:'rain',age:'آدم — 10 سنوات',k:'الفصل الأول · سقوط إيلدورا',t:'المدينة التي لم تنم',d:'قبل أن يعرف آدم معنى النجاة، كانت إيلدورا بيته. في ذلك اليوم انكسر السور، وتحوّلت الشوارع إلى فوضى.',q:'آدم: أمي؟ أين أبي؟'},
+{c:'giants rain',age:'آدم — 10 سنوات',k:'سقوط إيلدورا',t:'عودة القادة',d:'عاد القادة إلى المدينة وسط الدخان. لم تكن عودتهم انتصاراً؛ كانوا يحاولون فتح ممر للمدنيين وإخراج من بقي حياً.',q:'القائدة سلمى: لا نترك أحداً خلفنا!'},
+{c:'rain',age:'آدم — 10 سنوات',k:'سقوط إيلدورا',t:'تدخل آدم',d:'اندفع آدم الصغير نحو الممر حين رأى عالقين خلف الأنقاض. لم يكن مقاتلاً؛ كان خائفاً، لكنه رفض أن يتركهم وحدهم.',q:'أحد القادة: أعد الطفل إلى الخلف!'},
+{c:'rain',age:'آدم — 10 سنوات',k:'سقوط إيلدورا',t:'الماء يبتلع الطريق',d:'انفجرت قناة المياه القديمة، واندفع السيل بين البيوت. تفرّق الناجون، وبدأت الأرض تنهار تحت أقدامهم.',q:'الأم: آدم! تمسّك بيدي!'},
+{c:'night',age:'آدم — 10 سنوات',k:'سقوط إيلدورا',t:'ثمن النجاة',d:'ضحّت أم آدم بنفسها لتمنحه فرصة الهرب. بقي صوتها عالقاً في ذاكرته، بينما ابتعد الناجون عن إيلدورا بحثاً عن مأوى.',q:'الأم: عِش يا آدم… ولا تدع الخوف يسرق قلبك.'}
+],
+[
+{c:'childhood',age:'آدم — 10 سنوات',k:'الفصل الثاني · أبناء القرية الجديدة',t:'بيت لا يشبه البيت',d:'بعد أسابيع من السير، وصل الناجون إلى قرية صغيرة بين التلال. لم تكن مدينة ولا ملجأً مجهزاً؛ كانت بيوتاً قليلة وأرضاً بالكاد تكفي أهلها.',q:'آدم: هل سنبقى هنا؟'},
+{c:'childhood camp',age:'آدم — 10 سنوات',k:'العام الأول في القرية',t:'مائدة أصغر كل يوم',d:'في البداية تقاسم الجميع ما لديهم. ثم قلّ المحصول، ونفدت المؤن التي جلبها الناجون. صار نصيب آدم نصف رغيف، وأحياناً أقل، وكانت أمهات القرية يخفين جوع أطفالهن بابتسامات متعبة.',q:'مسؤولة التوزيع: اليوم قطعة خبز واحدة لكل شخص… لا يوجد المزيد.'},
+{c:'childhood night',age:'آدم — 10 سنوات',k:'العام الأول في القرية',t:'الجوع لا يختار',d:'لم يكن النقص يصيب الوافدين وحدهم. أهل القرية الأصليون خسروا مخزونهم وأرض الرعي بعد أن تقاسموا المكان مع مئات الناجين. بدأت البيوت القديمة تخلو، وغادرت بعض العائلات بحثاً عن الطعام.',q:'آدم: أخذنا طعامهم؟\nريان: لم نأتِ لنسرق شيئاً… لكنهم يروننا عبئاً.'},
+{c:'camp',age:'آدم — 11 سنة',k:'عامان في القرية',t:'نظرات لا ترحّب',d:'كبر آدم وهو يسمع كلمة «الغرباء». بعض السكان الأصليين رفضوا جلوس الناجين قرب آبارهم، وبعض الأطفال كانوا يخفون ألعابهم حين يقترب آدم ورفاقه. لم يكن الجميع قساة، لكن الخوف جعل القرية تنقسم.',q:'صبي من القرية: ارجعوا إلى المكان الذي جئتم منه!\nآدم: لم يعد لنا مكان نرجع إليه.'},
+{c:'night',age:'آدم — 12 سنة',k:'سنوات الانتظار',t:'الثلاثة الذين بقوا معاً',d:'آدم وريان ورفيقاهما لم يصبحوا أبطالاً. كانوا أطفالاً يتعلمون كيف يعيشون مع الفقد. تقاسموا الأعمال الصغيرة، وحموا بعضهم من شجارات القرية، واحتفظوا بوعد أن يجدوا طريقاً لحياة لا يطاردهم فيها الجوع.',q:'ريان: حين نكبر، لن نكون عبئاً على أحد.'},
+{c:'camp',age:'آدم — 16 سنة',k:'قفزة زمنية · بعد ست سنوات',t:'لم يعد طفلاً',d:'مرّت ست سنوات. صار آدم في السادسة عشرة، أطول وأكثر صمتاً. ريان ورفيقاه بلغا العمر نفسه تقريباً. وصل إلى القرية إعلان عن معسكر تدريب تابع للحُرّاس، يقبل دفعة جديدة من المتدرّبين.',q:'آدم: لن أذهب لأنتقم… أريد أن أكون قادراً على حماية من بقي.'},
+{c:'training',age:'آدم — 16 سنة',k:'المعسكر · المرحلة الأولى',t:'الخطاف قبل السيف',d:'بدأ التدريب من الصفر. تعلّموا فحص الحزام، تثبيت الخطاف، قراءة زاوية التعلّق، ثم إطلاق خطاف واحد على هدف ثابت. لم يُسمح لهم بالطيران بين الأبراج بعد؛ خطأ صغير قد يكسر عظام المتدرّب.',q:'المدرب نادر: لا تقفز لتثبت شجاعتك. افهم نقطة التثبيت أولاً.'},
+{c:'training',age:'آدم — 16 سنة',k:'المعسكر · المرحلة الأولى',t:'التوازن هو النجاة',d:'بعد الخطاف جاء التوازن: السير على عارضة ضيقة، التوقف دون تأرجح، ثم الانتقال بين منصتين مع خطاف واحد. تعثّر آدم أكثر من مرة، بينما أتقن ريان التثبيت لكنه كان يندفع بسرعة زائدة.',q:'نادر: السرعة التي لا تستطيع إيقافها ليست مهارة.'},
+{c:'training',age:'آدم — 16 سنة',k:'المعسكر · المرحلة الثانية',t:'الشفرة لا تعوّض الخطأ',d:'لم تُسلّم الشفرات الحادة للمتدرّبين فوراً. بدأوا بنصال تدريبية، وتعلّموا الوقفة، ومسافة الضرب، وحماية اليد. آدم كان دقيقاً لكنه متردد، ورفيقه كان قوياً لكنه يستهلك طاقته بسرعة.',q:'نادر: السيف آخر خطوة في سلسلة طويلة، وليس أولها.'},
+{c:'camp',age:'آدم — 16 سنة',k:'المعسكر · احتكاك المتدرّبين',t:'وجوه جديدة… وخصومة قديمة',d:'في السكن تعرّفوا إلى ليان، متدرّبة هادئة جاءت من بلدة حدودية، وإلى فارس، ابن عائلة خدمت في الحُرّاس. فارس لم يثق بالناجين، واعتبر قبولهم مجاملة. بدأت مشاحنات على الدور والطعام ومعدات التدريب، ثم تحولت إلى خصومة شخصية مع آدم.',q:'فارس: أنتم جئتم بعد سقوط المدن، وتريدون الآن شاراتنا؟\nآدم: لم آخذ منك شيئاً.'},
+{c:'camp',age:'آدم — 16 سنة',k:'المعسكر · بناء الفريق',t:'الثقة لا تأتي بأمر',d:'بعد شجار في ساحة المعدات، عاقب نادر الفريق كله بتنظيف المخزن وإصلاح أحزمة التدريب. هناك ظهر جانب آخر من ليان: كانت تعرف إصلاح آلية الخطاف، وساعدت ريان في ضبطها. لم يصبحوا أصدقاء فجأة، لكنهم بدأوا يفهمون بعضهم.',q:'ليان: إذا أردتم أن تنجحوا، توقفوا عن شدّ الحزام بعنف.\nريان: كان بإمكانك قول ذلك قبل أن ينفجر.'},
+{c:'horses',age:'آدم — 17 سنة',k:'المعسكر · المرحلة الثالثة',t:'الخيول ليست وسيلة هروب',d:'انتقل التدريب إلى الإسطبل. تعلّموا الاقتراب من الخيل دون إخافتها، تنظيفها، تثبيت السرج، ثم الركوب والمناورة والتوقف. آدم لم ينسجم مع حصانه في الأيام الأولى؛ كان الحصان يرفض أوامره كلما شدّ اللجام بعصبية.',q:'مدرّبة الخيل مريم: لا تحاول كسر إرادته. تعلّم كيف تقوده.'},
+{c:'tactics',age:'آدم — 17 سنة',k:'المعسكر · المرحلة الرابعة',t:'الخطة قبل الانطلاق',d:'في قاعة الخرائط تعلّموا قراءة التضاريس، تحديد نقاط الانسحاب، توزيع المراقبين، وإرسال الإشارات. كان عليهم تنفيذ خطة تدريبية ضد أهداف متحركة، مع شرط واضح: لا يطارد أحد هدفاً منفرداً.',q:'نادر: المهمة التي يعود منها الجميع أهم من بطولة شخص واحد.'},
+{c:'tactics',age:'آدم — 17 سنة',k:'المعسكر · اختبار القيادة',t:'خطة تتصدّع',d:'في تمرين محاكاة، تعطلت إشارة إحدى الفرق وتأخر فارس عن موقعه. آدم لم يندفع خلفه؛ أعاد توزيع الأدوار وأرسل ليان إلى نقطة الرصد، بينما أبقى ريان طريق الانسحاب مفتوحاً. نجحوا بصعوبة، لكن فارس رأى أن آدم تصرّف دون إذنه.',q:'فارس: لا تظن أنني صرت أثق بك.\nآدم: لم أطلب منك ذلك.'},
+{c:'mission',age:'آدم — 17 سنة',k:'بعد أشهر من التدريب · المهمة الأولى',t:'أول خروج من الأسوار',d:'اجتازوا الاختبارات الأساسية، وأُرسلوا في مهمة استطلاع ومرافقة لقافلة قرب وادي السرو. لم تكن مهمة إبادة عمالقة؛ كان عليهم تأمين الطريق، التحقق من آثار حديثة، والعودة قبل حلول الظلام.',q:'القائدة سلمى: لا أحد يخرج عن تشكيلته. هذه مهمة حقيقية، وليست ساحة تدريب.'},
+{c:'mission giants',age:'آدم — 17 سنة',k:'المهمة الأولى · انقسام الفرق',t:'حين اختفت الإشارة',d:'عند حافة الوادي، دوّى صوت من جهة الغابة وارتفعت سحابة غبار. انقطع خط الرؤية بين الفرق. قُسم المتدرّبون إلى مجموعات: آدم مع ليان، ريان مع فارس، والثالثة بقيادة أحد الحراس. لم يعرف أي فريق ما حدث للآخر.',q:'ريان عبر جهاز الإشارة: آدم؟ هل تسمعني؟… آدم!'},
+{c:'giants night',age:'آدم — 17 سنة',k:'نهاية الفصل الثاني',t:'كل فريق وحده',d:'رأى آدم آثار أقدام هائلة على الطريق، وسمع صرخة بعيدة من خلف الأشجار. لم يعد الأمر تمريناً. شدّ حزامه، نظر إلى ليان، ثم أشار إلى التلال حيث اختفت إشارة ريان. انتهى التدريب… وبدأ الاختبار الحقيقي.',q:'آدم: سنجدهم أولاً. لا أحد يُترك خلفنا.'}
+]
+];
+WW.StoryPlayer = {
+ chapter:0,index:0,
+ init(){
+  const $=WW.$; $('story').classList.add('hidden');
+  $('storyExit').onclick=()=>{ $('story').classList.add('hidden'); $('storySelect').classList.remove('hidden'); };
+  $('storyPrev').onclick=()=>this.show(this.index-1);
+  $('storyNext').onclick=()=>this.show(this.index+1);
+  document.querySelectorAll('[data-story]').forEach(b=>b.onclick=()=>this.begin(+b.dataset.story));
+  document.querySelector('[data-act="storyBack"]').onclick=()=>{ $('storySelect').classList.add('hidden'); WW.game.state='menu'; WW.game.screen('menu'); };
+ },
+ begin(ch){ this.chapter=ch; this.index=0; WW.game.state='story'; WW.Audio.playing=false; WW.$('hud').classList.add('hidden'); WW.game.screen(null); WW.$('storySelect').classList.add('hidden'); WW.$('story').classList.remove('hidden'); this.show(0); },
+ show(i){
+  const scenes=WW.STORY[this.chapter]; if(i<0)return; if(i>=scenes.length){
+   if(this.chapter===0){ this.chapter=1; this.index=0; this.show(0); return; }
+   WW.$('story').classList.add('hidden'); WW.game.state='menu'; WW.game.screen('menu'); WW.game.message('انتهى الفصل الثاني — يتبع في الفصل الثالث',4); return;
+  }
+  this.index=i; const d=scenes[i],$=WW.$, scene=$('storyScene');
+  scene.className='story-scene '+d.c;
+  $('storyChapter').textContent=this.chapter===0?'الفصل الأول: سقوط إيلدورا':'الفصل الثاني: أبناء القرية الجديدة';
+  $('storyAge').textContent=d.age; $('storyKicker').textContent=d.k; $('storyTitle').textContent=d.t; $('storyText').textContent=d.d; $('storyDialogue').textContent=d.q;
+  $('storyCount').textContent=`المشهد ${i+1} / ${scenes.length}`;
+  $('storyPrev').disabled=i===0; $('storyNext').textContent=i===scenes.length-1?(this.chapter===0?'الانتقال للفصل الثاني':'إنهاء الفصل'):'التالي ←';
+  scene.animate([{opacity:.55,transform:'scale(1.025)'},{opacity:1,transform:'scale(1)'}],{duration:500,easing:'ease-out'});
+ }
+};
+addEventListener('load',()=>{ if(WW.game){ WW.StoryPlayer.init(); const old=WW.game.action.bind(WW.game); WW.game.action=(a)=>{ if(a==='story'){ WW.game.state='storySelect'; WW.game.screen(null); WW.$('storySelect').classList.remove('hidden'); } else if(a==='storyBack'){ WW.$('storySelect').classList.add('hidden'); WW.game.state='menu'; WW.game.screen('menu'); } else old(a); }; }});
+</script>
+
+</body></html>
